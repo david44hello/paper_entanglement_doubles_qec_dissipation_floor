@@ -1,0 +1,243 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Dennis et~al.(2002)Dennis, Kitaev, Landahl, and Preskill]{dennis2002}
+Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
+\newblock Topological quantum memory.
+\newblock \emph{Journal of Mathematical Physics}, 43:\penalty0 4452--4505,
+  2002.
+\newblock \doi{10.1063/1.1499754}.
+
+\bibitem[Terhal(2015)]{terhal2015}
+Barbara~M. Terhal.
+\newblock Quantum error correction for quantum memories.
+\newblock \emph{Reviews of Modern Physics}, 87:\penalty0 307--346, 2015.
+\newblock \doi{10.1103/RevModPhys.87.307}.
+
+\bibitem[Brown et~al.(2016)Brown, Loss, Pachos, Self, and Wootton]{brown2016}
+Benjamin~J. Brown, Daniel Loss, Jiannis~K. Pachos, Chris~N. Self, and James~R.
+  Wootton.
+\newblock Quantum memories at finite temperature.
+\newblock \emph{Reviews of Modern Physics}, 88:\penalty0 045005, 2016.
+\newblock \doi{10.1103/RevModPhys.88.045005}.
+
+\bibitem[Bravyi and Terhal(2009)]{bravyi2009}
+Sergey Bravyi and Barbara Terhal.
+\newblock A no-go theorem for a two-dimensional self-correcting quantum memory
+  based on stabilizer codes.
+\newblock \emph{New Journal of Physics}, 11:\penalty0 043029, 2009.
+\newblock \doi{10.1088/1367-2630/11/4/043029}.
+
+\bibitem[Bravyi et~al.(2010)Bravyi, Poulin, and Terhal]{bravyi2010}
+Sergey Bravyi, David Poulin, and Barbara Terhal.
+\newblock Tradeoffs for reliable quantum information storage in {2D} systems.
+\newblock \emph{Physical Review Letters}, 104:\penalty0 050503, 2010.
+\newblock \doi{10.1103/PhysRevLett.104.050503}.
+
+\bibitem[Hastings(2011)]{hastings2011}
+Matthew~B. Hastings.
+\newblock Topological order at nonzero temperature.
+\newblock \emph{Physical Review Letters}, 107:\penalty0 210501, 2011.
+\newblock \doi{10.1103/PhysRevLett.107.210501}.
+
+\bibitem[Alicki et~al.(2009)Alicki, Fannes, and Horodecki]{alicki2009}
+R.~Alicki, M.~Fannes, and M.~Horodecki.
+\newblock On thermalization in {Kitaev's} {2D} model.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  42:\penalty0 065303, 2009.
+\newblock \doi{10.1088/1751-8113/42/6/065303}.
+
+\bibitem[Kastoryano and Temme(2013)]{kastoryano2013}
+Michael~J. Kastoryano and Kristan Temme.
+\newblock Quantum logarithmic {Sobolev} inequalities and rapid mixing.
+\newblock \emph{Journal of Mathematical Physics}, 54:\penalty0 052202, 2013.
+\newblock \doi{10.1063/1.4804995}.
+
+\bibitem[Capel et~al.(2018)Capel, Lucia, and P{\'e}rez-Garc{\'i}a]{capel2018}
+{\'A}ngela Capel, Angelo Lucia, and David P{\'e}rez-Garc{\'i}a.
+\newblock Quantum conditional relative entropy and quasi-factorization of the
+  relative entropy.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  51:\penalty0 484001, 2018.
+\newblock \doi{10.1088/1751-8121/aae4cf}.
+
+\bibitem[Bardet et~al.(2024)Bardet, Capel, Gao, Lucia, P{\'e}rez-Garc{\'i}a,
+  and Rouz{\'e}]{bardet2024}
+Ivan Bardet, {\'A}ngela Capel, Li~Gao, Angelo Lucia, David
+  P{\'e}rez-Garc{\'i}a, and Cambyse Rouz{\'e}.
+\newblock Entropy decay for {Davies} semigroups of a one dimensional quantum
+  lattice.
+\newblock \emph{Communications in Mathematical Physics}, 405:\penalty0 42,
+  2024.
+\newblock \doi{10.1007/s00220-023-04869-5}.
+
+\bibitem[Stengele et~al.(2026{\natexlab{a}})Stengele, Capel, Gao, Lucia,
+  P{\'e}rez-Garc{\'i}a, P{\'e}rez-Hern{\'a}ndez, Rouz{\'e}, and
+  Warzel]{stengele2026}
+Sebastian Stengele, {\'A}ngela Capel, Li~Gao, Angelo Lucia, David
+  P{\'e}rez-Garc{\'i}a, Antonio P{\'e}rez-Hern{\'a}ndez, Cambyse Rouz{\'e}, and
+  Simone Warzel.
+\newblock Modified logarithmic {Sobolev} inequalities for {CSS} codes.
+\newblock \emph{Communications in Mathematical Physics}, 407:\penalty0 195,
+  2026{\natexlab{a}}.
+\newblock \doi{10.1007/s00220-026-05654-w}.
+
+\bibitem[Stengele et~al.(2026{\natexlab{b}})Stengele, Capel, Gao, Lucia,
+  P{\'e}rez-Garc{\'i}a, P{\'e}rez-Hern{\'a}ndez, Rouz{\'e}, and
+  Warzel]{stengele2026qd}
+Sebastian Stengele, {\'A}ngela Capel, Li~Gao, Angelo Lucia, David
+  P{\'e}rez-Garc{\'i}a, Antonio P{\'e}rez-Hern{\'a}ndez, Cambyse Rouz{\'e}, and
+  Simone Warzel.
+\newblock Modified logarithmic {Sobolev} inequalities for {Abelian} quantum
+  double models, 2026{\natexlab{b}}.
+
+\bibitem[Fowler et~al.(2012)Fowler, Mariantoni, Martinis, and
+  Cleland]{fowler2012}
+Austin~G. Fowler, Matteo Mariantoni, John~M. Martinis, and Andrew~N. Cleland.
+\newblock Surface codes: Towards practical large-scale quantum computation.
+\newblock \emph{Physical Review A}, 86:\penalty0 032324, 2012.
+\newblock \doi{10.1103/PhysRevA.86.032324}.
+
+\bibitem[Shtanko et~al.(2025)Shtanko, Liu, Lieu, Gorshkov, and
+  Albert]{shtanko2025}
+Oles Shtanko, Yu-Jie Liu, Simon Lieu, Alexey~V. Gorshkov, and Victor~V. Albert.
+\newblock Bounds on autonomous quantum error correction.
+\newblock \emph{Quantum}, 9:\penalty0 1804, 2025.
+\newblock \doi{10.22331/q-2025-07-22-1804}.
+
+\bibitem[Kumar and Weimer(2026)]{kumar2026}
+Sanjeev Kumar and Hendrik Weimer.
+\newblock Self-correction phase transition in the dissipative toric code, 2026.
+
+\bibitem[Horowitz and Jacobs(2015)]{horowitz2015}
+Jordan~M. Horowitz and Kurt Jacobs.
+\newblock Energy cost of controlling mesoscopic quantum systems.
+\newblock \emph{Physical Review Letters}, 115:\penalty0 130501, 2015.
+\newblock \doi{10.1103/PhysRevLett.115.130501}.
+
+\bibitem[Haack and Joye(2024)]{haack2024}
+G{\'e}raldine Haack and Alain Joye.
+\newblock Entropy production of quantum reset models, 2024.
+
+\bibitem[Danageozian et~al.(2022)Danageozian, Wilde, and
+  Buscemi]{danageozian2022}
+Arshag Danageozian, Mark~M. Wilde, and Francesco Buscemi.
+\newblock Thermodynamic constraints on quantum information gain and error
+  correction: A triple trade-off.
+\newblock \emph{PRX Quantum}, 3:\penalty0 020318, 2022.
+\newblock \doi{10.1103/PRXQuantum.3.020318}.
+
+\bibitem[Fellous-Asiani et~al.(2021)Fellous-Asiani, Chai, Whitney,
+  Auff{\`e}ves, and Ng]{fellous2021}
+Marco Fellous-Asiani, Jing~Hao Chai, Robert~S. Whitney, Alexia Auff{\`e}ves,
+  and Hui~Khoon Ng.
+\newblock Limitations in quantum computing from resource constraints.
+\newblock \emph{PRX Quantum}, 2:\penalty0 040335, 2021.
+\newblock \doi{10.1103/PRXQuantum.2.040335}.
+
+\bibitem[Fellous-Asiani et~al.(2023)Fellous-Asiani, Chai, Thonnart, Ng,
+  Whitney, and Auff{\`e}ves]{fellous2023}
+Marco Fellous-Asiani, Jing~Hao Chai, Yvain Thonnart, Hui~Khoon Ng, Robert~S.
+  Whitney, and Alexia Auff{\`e}ves.
+\newblock Optimizing resource efficiencies for scalable full-stack quantum
+  computers.
+\newblock \emph{PRX Quantum}, 4:\penalty0 040319, 2023.
+\newblock \doi{10.1103/PRXQuantum.4.040319}.
+
+\bibitem[Czartowski and Binder(2026)]{czartowski2026}
+Jakub Czartowski and Felix~C. Binder.
+\newblock Energetic costs of subspace quantum error correction, 2026.
+
+\bibitem[Knill and Laflamme(1997)]{knill1997}
+Emanuel Knill and Raymond Laflamme.
+\newblock Theory of quantum error-correcting codes.
+\newblock \emph{Physical Review A}, 55:\penalty0 900--911, 1997.
+\newblock \doi{10.1103/PhysRevA.55.900}.
+
+\bibitem[Horodecki et~al.(2005)Horodecki, Oppenheim, and Winter]{horodecki2005}
+Micha{\l} Horodecki, Jonathan Oppenheim, and Andreas Winter.
+\newblock Partial quantum information.
+\newblock \emph{Nature}, 436:\penalty0 673--676, 2005.
+\newblock \doi{10.1038/nature03909}.
+
+\bibitem[del Rio et~al.(2011)del Rio, {\AA}berg, Renner, Dahlsten, and
+  Vedral]{delrio2011}
+L{\'i}dia del Rio, Johan {\AA}berg, Renato Renner, Oscar Dahlsten, and Vlatko
+  Vedral.
+\newblock The thermodynamic meaning of negative entropy.
+\newblock \emph{Nature}, 474:\penalty0 61--63, 2011.
+\newblock \doi{10.1038/nature10123}.
+
+\bibitem[Alicki et~al.(2010)Alicki, Horodecki, Horodecki, and
+  Horodecki]{alicki2010}
+R.~Alicki, M.~Horodecki, P.~Horodecki, and R.~Horodecki.
+\newblock On thermal stability of topological qubit in {Kitaev's} {4D} model.
+\newblock \emph{Open Systems \& Information Dynamics}, 17:\penalty0 1--20,
+  2010.
+\newblock \doi{10.1142/S1230161210000023}.
+
+\bibitem[Hayden(2026)]{hayden2026}
+Patrick Hayden.
+\newblock Robust passive quantum memory in three dimensions, part {I}: Thermal
+  and zero-temperature perturbative stability, 2026.
+
+\bibitem[Spohn(1978)]{spohn1978}
+Herbert Spohn.
+\newblock Entropy production for quantum dynamical semigroups.
+\newblock \emph{Journal of Mathematical Physics}, 19:\penalty0 1227--1230,
+  1978.
+\newblock \doi{10.1063/1.523789}.
+
+\bibitem[Landi and Paternostro(2021)]{landi2021}
+Gabriel~T. Landi and Mauro Paternostro.
+\newblock Irreversible entropy production: From classical to quantum.
+\newblock \emph{Reviews of Modern Physics}, 93:\penalty0 035008, 2021.
+\newblock \doi{10.1103/RevModPhys.93.035008}.
+
+\bibitem[Lieb and Ruskai(1973)]{lieb1973}
+Elliott~H. Lieb and Mary~Beth Ruskai.
+\newblock Proof of the strong subadditivity of quantum-mechanical entropy.
+\newblock \emph{Journal of Mathematical Physics}, 14:\penalty0 1938--1941,
+  1973.
+\newblock \doi{10.1063/1.1666274}.
+
+\bibitem[Winter(2016)]{winter2016}
+Andreas Winter.
+\newblock Tight uniform continuity bounds for quantum entropies: Conditional
+  entropy, relative entropy distance and energy constraints.
+\newblock \emph{Communications in Mathematical Physics}, 347:\penalty0
+  291--313, 2016.
+\newblock \doi{10.1007/s00220-016-2609-8}.
+
+\bibitem[Gao and Rouz{\'e}(2022)]{gao2022}
+Li~Gao and Cambyse Rouz{\'e}.
+\newblock Complete entropic inequalities for quantum {Markov} chains.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 245:\penalty0
+  183--238, 2022.
+\newblock \doi{10.1007/s00205-022-01785-1}.
+
+\bibitem[Araki and Lieb(1970)]{araki1970}
+Huzihiro Araki and Elliott~H. Lieb.
+\newblock Entropy inequalities.
+\newblock \emph{Communications in Mathematical Physics}, 18:\penalty0 160--170,
+  1970.
+\newblock \doi{10.1007/BF01646092}.
+
+\bibitem[Weinstein et~al.(2019)Weinstein, Ortiz, and Nussinov]{weinstein2019}
+Zack Weinstein, Gerardo Ortiz, and Zohar Nussinov.
+\newblock Universality classes of stabilizer code hamiltonians.
+\newblock \emph{Physical Review Letters}, 123:\penalty0 230503, 2019.
+\newblock \doi{10.1103/PhysRevLett.123.230503}.
+
+\bibitem[Lundow and Markstr{\"o}m(2023)]{lundow2023}
+P.~H. Lundow and K.~Markstr{\"o}m.
+\newblock Revising the universality class of the four-dimensional {Ising}
+  model.
+\newblock \emph{Nuclear Physics B}, 993:\penalty0 116256, 2023.
+\newblock \doi{10.1016/j.nuclphysb.2023.116256}.
+
+\end{thebibliography}
