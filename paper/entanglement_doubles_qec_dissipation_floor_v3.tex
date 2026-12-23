@@ -43,21 +43,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25472448}{December 21, 2026, 05:26 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathfolio.org/FCOLI.VYDJG}{mathfolio.org/FCOLI.VYDJG}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25472448}{December 21, 2026, 05:26 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FCOLI.VYDJG}{mathpreprints.org/FCOLI.VYDJG}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Two-dimensional topological commuting stabilizer Hamiltonians lack macroscopic energy barriers by the Bravyi--Terhal no-go theorem, and standard translation-invariant 2D topological CSS and Abelian quantum-double Hamiltonians under local Davies baths exhibit rapid thermal mixing, forcing scalable low-dimensional quantum memories at nonzero temperature to rely on continuous active or autonomous error correction. We establish non-perturbative continuous-time entropy-production bounds directly from the Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) master equation for arbitrary $N$-qubit quantum error-correcting codes coupled to local depolarizing, biased-Pauli, generalized amplitude-damping, or finite-temperature Davies baths alongside arbitrary thermally consistent recovery and ancillas. First, combining Spohn's entropy production, ancilla-tracing monotonicity, and Knill--Laflamme decoupling, we prove an exact local-reset Quantum Jeffreys identity on the reduced data state $\rho_Q$ and show that every weight-1-stabilizer-free $[[N,K,d \ge 2]]$ stabilizer code satisfies $S(i\mid Q\setminus i) = -\ln 2$ across all pure and mixed logical states, saturating the forward-divergence component of depolarizing noise dissipation at its universal maximum $2N\gamma\ln 2$---strictly twice the $N\gamma\ln 2$ ceiling of every separable or classical state (with an explicit Winter-continuity lower bound near the codespace). Second, syndrome data processing yields an exact non-asymptotic syndrome-sector Pauli bound and a uniform-in-$N$ binary-check bound $\dot{\Sigma}_{\mathrm{noise}}^{\mathrm{dep}}(\rho_Q) \ge \frac{3}{4}N\gamma(1 - 2\bar{p}_*)\ln[(1 - \bar{p}_*)/\bar{p}_*]$; under $Z$-biased Pauli noise ($\eta = \gamma_Z/\gamma_\perp$) with adjacent-sector regularity, quantum codes incur an exact $(1 + \eta/2)\times$ steeper logarithmic noise-dissipation slope than computational-$Z$-diagonal classical memories, while under non-unital generalized amplitude damping ($\beta\omega > 0$) they incur extensive $\Theta(N\beta\omega)$ entropy flux versus $\Theta(\beta\omega)$ for unbiased constant-weight classical codes of bounded weight $w = O(1)$ in the joint regime $\beta\omega \gg \ln N$. Third, for finite-temperature Davies baths we prove an exact hardware-plus-information-loss trade-off (conditional on uniform complete MLSI) alongside unconditional active-patch ordinary-MLSI bounds, derive conditional quadratic $[\ln(\gamma\tau_L)]^2$ scaling in 2D under local per-check cooling, and show how Peierls-barrier spectral-gap suppression collapses the MLSI lower-bound obstruction in 4D toric and 3D macroscopic-barrier codes. Double-precision simulations across five-qubit, Steane, rotated surface, and 2D/4D toric Glauber sweeps (up to $N = 3{,}750$ qubits) together with independent CPU cross-checks confirm every exact identity and corroborate the finite-size 2D-versus-4D thermal transition.\footnotemark[2]
+Two-dimensional topological commuting stabilizer Hamiltonians lack macroscopic energy barriers by the Bravyi--Terhal no-go theorem, and standard translation-invariant 2D topological CSS and Abelian quantum-double Hamiltonians under local Davies baths exhibit rapid thermal mixing, forcing scalable low-dimensional quantum memories at nonzero temperature to rely on continuous active or autonomous error correction. We establish non-perturbative continuous-time entropy-production bounds directly from the Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) master equation for arbitrary $N$-qubit quantum error-correcting codes coupled to local depolarizing, biased-Pauli, generalized amplitude-damping, or finite-temperature Davies baths alongside arbitrary thermally consistent recovery and ancillas. First, combining Spohn's entropy production, ancilla-tracing monotonicity, and Knill--Laflamme decoupling, we prove an exact local-reset Quantum Jeffreys identity on the reduced data state $\rho_Q$ and show that every weight-1-stabilizer-free $[[N,K,d \ge 2]]$ stabilizer code satisfies $S(i\mid Q\setminus i) = -\ln 2$ across all pure and mixed logical states, saturating the forward-divergence component of depolarizing noise dissipation at its universal maximum $2N\gamma\ln 2$---strictly twice the $N\gamma\ln 2$ ceiling of every separable or classical state (with an explicit Winter-continuity lower bound near the codespace). Second, for stabilizer codes of distance $d \ge 2$ without weight-1 stabilizers, syndrome data processing yields an exact non-asymptotic syndrome-sector Pauli bound and a uniform-in-$N$ binary-check bound $\dot{\Sigma}_{\mathrm{noise}}^{\mathrm{dep}}(\rho_Q) \ge \frac{3}{4}N\gamma(1 - 2\bar{p}_*)\ln[(1 - \bar{p}_*)/\bar{p}_*]$; under $Z$-biased Pauli noise ($\eta = \gamma_Z/\gamma_\perp$) with adjacent-sector regularity, these codes incur an exact $(1 + \eta/2)\times$ steeper logarithmic noise-dissipation slope than computational-$Z$-diagonal classical memories, while under non-unital generalized amplitude damping ($\beta\omega > 0$) they incur extensive $\Theta(N\beta\omega)$ entropy flux versus $\Theta(\beta\omega)$ for unbiased constant-weight classical codes of bounded weight $w = O(1)$ in the joint regime $\beta\omega \gg \ln N$. Third, for stabilizer codes under finite-temperature Davies baths we prove an exact hardware-plus-information-loss trade-off (conditional on uniform complete MLSI) alongside active-patch bounds in terms of the ordinary MLSI constant, derive conditional quadratic $[\ln(\gamma\tau_L)]^2$ scaling for local depolarizing noise in 2D under local per-check cooling, and show that the MLSI lower-bound obstruction collapses if a Peierls bottleneck makes the spectral gap decay exponentially, as assumed here for 4D toric and 3D macroscopic-barrier codes. Double-precision simulations across five-qubit, Steane, rotated surface, and 2D/4D toric Glauber sweeps (up to $N = 3{,}750$ qubits) together with independent CPU cross-checks confirm every exact identity and corroborate the finite-size 2D-versus-4D thermal transition.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/main/timestamps}{timestamp proofs} on GitHub; master record at \href{https://mathfolio.org/FCOLI.VYDJG}{mathfolio.org/FCOLI.VYDJG}):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/FCOLI.VYDJG}{mathpreprints.org/FCOLI.VYDJG} and \href{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.2pt,itemsep=0.1pt,parsep=0pt]
-\item \textbf{2026-12-21, 05:24 UTC} --- v1 (GitHub): \url{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v1}
-\item \textbf{2026-12-21, 05:26 UTC} --- v1 (Zenodo): \href{https://doi.org/10.5281/zenodo.25472448}{doi:10.5281/zenodo.25472448} (\href{https://mathfolio.org/FCOLI.VYDJG/mv1/}{MathFolio mv1}).
-\item \textbf{2026-12-22, 03:42 UTC} --- v2 (GitHub): \url{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v2} (wording/notation corrections; proofs unchanged).
-\item \textbf{2026-12-22, 03:44 UTC} --- v2 (Zenodo): \href{https://doi.org/10.5281/zenodo.25511964}{doi:10.5281/zenodo.25511964} (latest: \href{https://doi.org/10.5281/zenodo.25472447}{doi:10.5281/zenodo.25472447} and \href{https://mathfolio.org/FCOLI.VYDJG/mv2/}{MathFolio mv2}).
+\item \textbf{2026-12-21, 05:26 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25472448}{doi:10.5281/zenodo.25472448} (latest \href{https://doi.org/10.5281/zenodo.25472447}{25472447}) \textperiodcentered{} \href{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v1}{GitHub v1}
+\item \textbf{2026-12-22, 03:42 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25511964}{doi:10.5281/zenodo.25511964} \textperiodcentered{} \href{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 12:15 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25561010}{doi:10.5281/zenodo.25561010} \textperiodcentered{} \href{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v3/lean} (the numbered parts of Theorems~\ref{thm:jeffreys}, \ref{thm:separations}, \ref{thm:mlsi}, \ref{thm:cooling_scaling}, and~\ref{thm:escape}, stated as 49 theorems and checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000131&version=1}). They are proved under their stated hypotheses using only Lean's three standard axioms. As in the text, the constants of the two Sobolev inequalities, the lower bound for the logical failure rate in Theorem~\ref{thm:cooling_scaling}(2), and the decay of the spectral gap in Theorem~\ref{thm:escape}(2) are hypotheses. Statements about the entropy production itself are for states of full rank, and of a general recovery only $\dot{\Sigma}_{\mathrm{EC}} \ge 0$ in the given state is used. That the two-dimensional codes named in Theorem~\ref{thm:escape}(1) have a uniform constant is the cited theorem~\cite{stengele2026,stengele2026qd} and is not formalized. Also not formalized are the results for the example codes (Lean only checks that $[[4,2,2]]$ satisfies the hypotheses on codes in Theorem~\ref{thm:separations}(1) and~(2)), further remarks inside the theorems that no proof uses (for example, that syndrome-reset steady states satisfy the condition on the ratios in Theorem~\ref{thm:separations}(2)), the numerical results, the link from a free-energy bottleneck to the gap, and the lifetimes of the 4D and 3D memories.}
 
 
 \section{Introduction}
@@ -67,7 +66,7 @@ Reliable long-term storage of quantum information at nonzero temperature is a fo
 
 Prior work has illuminated distinct pieces of the thermodynamics of quantum control and error correction. Continuous-time thermodynamic control bounds obtained by discarding nonnegative controller entropy production and tracing auxiliary systems were pioneered by Horowitz and Jacobs~\cite{horowitz2015}; local product-reset entropy production was expressed as conditional plus reverse relative entropy by Capel, Lucia, and P\'erez-Garc\'ia~\cite[Lemma~11]{capel2018} and studied in quantum reset models by Haack and Joye~\cite{haack2024}; discrete single-shot QEC heat engines were analyzed via Groenewold information-gain trade-offs~\cite{danageozian2022}; full-stack cryogenic power budgets were modeled in Refs.~\cite{fellous2021,fellous2023}; and discrete-round \emph{per-round} syndrome-register Landauer erasure costs $S(\gamma_{\mathrm{synd}}) = O(N p \ln(1/p))$ were analyzed in Ref.~\cite{czartowski2026}. Independently, mathematical physics established inverse-logarithmic 1D MLSI constants~\cite{bardet2024} and uniform system-size-independent 2D MLSI constants for translation-invariant CSS/toric codes~\cite{stengele2026} and Abelian quantum doubles~\cite{stengele2026qd} under passive equilibrium Davies thermalization, while dissipative 2D toric-code cellular-automaton phase diagrams were mapped numerically without entropy-production lower bounds~\cite{kumar2026}.
 
-What has remained missing is a unified, mathematically rigorous continuous-time GKLS framework that (i) connects Knill--Laflamme single-qubit decoupling and negative conditional von Neumann entropy~\cite{knill1997,horodecki2005,delrio2011} directly to exact non-asymptotic entropy-production lower bounds for arbitrary stabilizer codes (including both degenerate weight-2 boundary checks in rotated surface codes and uniform-in-$N$ binary-check lower bounds), (ii) quantifies the quantum-versus-classical thermodynamic separations across isotropic depolarizing, $Z$-biased Pauli, and finite-$T$ generalized amplitude-damping channels against computational-$Z$-diagonal and unbiased constant-weight classical comparators, (iii) establishes exact finite-temperature Davies hardware-plus-information-loss bounds (explicitly separating unconditional ordinary-MLSI bounds from conditional CLSI bounds) and active-patch-invariant cooled-stabilizer inequalities, and (iv) clarifies the exact relationship between local per-check vs.\ global cooling affinity, two-dimensional distance scaling, and dimensional escape to four-dimensional toric~\cite{dennis2002,alicki2010} and macroscopic-barrier passive codes~\cite{hayden2026}.
+What has remained missing is a unified, mathematically rigorous continuous-time GKLS framework that (i) connects Knill--Laflamme single-qubit decoupling and negative conditional von Neumann entropy~\cite{knill1997,horodecki2005,delrio2011} directly to exact non-asymptotic entropy-production lower bounds for arbitrary stabilizer codes (including both degenerate weight-2 boundary checks in rotated surface codes and uniform-in-$N$ binary-check lower bounds), (ii) quantifies the quantum-versus-classical thermodynamic separations across isotropic depolarizing, $Z$-biased Pauli, and finite-$T$ generalized amplitude-damping channels against computational-$Z$-diagonal and unbiased constant-weight classical comparators, (iii) establishes exact finite-temperature Davies hardware-plus-information-loss bounds (explicitly separating bounds in terms of the ordinary MLSI constant from bounds conditional on a uniform CLSI constant) and active-patch-invariant cooled-stabilizer inequalities, and (iv) clarifies the exact relationship between local per-check vs.\ global cooling affinity, two-dimensional distance scaling, and dimensional escape to four-dimensional toric~\cite{dennis2002,alicki2010} and macroscopic-barrier passive codes~\cite{hayden2026}.
 
 We close these gaps via five mathematical theorems (Section~\ref{sec:theorems}) and a self-contained suite of double-precision numerical simulations and independent CPU cross-checks (Section~\ref{sec:numerics}).
 
@@ -155,7 +154,7 @@ Let $\mathcal{C} \subset (\mathbb{C}^2)^{\otimes N}$ be the codespace of an $[[N
     \label{eq:ent_continuity}
     \dot{\Sigma}_{\mathrm{ent}}(\rho_Q) \ge 2 N\gamma\ln 2 - N\gamma\Bigl[2\varepsilon\ln 2 + (1+\varepsilon)h_2\!\left(\tfrac{\varepsilon}{1+\varepsilon}\right)\Bigr]
     \end{equation}
-    (nontrivial relative to the separable ceiling $N\gamma\ln 2$ for $\varepsilon < 0.16177$, the unique positive root of $2\varepsilon\ln 2 + (1+\varepsilon)h_2(\frac{\varepsilon}{1+\varepsilon}) = \ln 2$), and under finite-temperature reset noise ($\sigma_i^{\mathrm{th}} = e^{-\beta\omega Z_i/2}/[2\cosh(\beta\omega/2)]$), $D(\rho_C \| \sigma_i^{\mathrm{th}}\otimes\rho_{C,-i}) = \ln 2 + \ln[2\cosh(\beta\omega/2)] \ge 2\ln 2$ (while $D(\sigma_i^{\mathrm{th}}\otimes\rho_{C,-i}\|\rho_C) = +\infty$ on rank-deficient $\rho_C$).
+    (nontrivial relative to the separable ceiling $N\gamma\ln 2$ for $\varepsilon \le 0.16177$; the unique positive root of $2\varepsilon\ln 2 + (1+\varepsilon)h_2(\frac{\varepsilon}{1+\varepsilon}) = \ln 2$ lies between $0.16177$ and $0.16178$), and under finite-temperature reset noise ($\sigma_i^{\mathrm{th}} = e^{-\beta\omega Z_i/2}/[2\cosh(\beta\omega/2)]$), $D(\rho_C \| \sigma_i^{\mathrm{th}}\otimes\rho_{C,-i}) = \ln 2 + \ln[2\cosh(\beta\omega/2)] \ge 2\ln 2$ (while $D(\sigma_i^{\mathrm{th}}\otimes\rho_{C,-i}\|\rho_C) = +\infty$ on rank-deficient $\rho_C$).
     \item \emph{(Exact Non-Asymptotic Pauli Data-Processing Bounds and Biased-Pauli Slope Ratio).} Let $\mathcal{C}$ be any stabilizer code with orthogonal syndrome-sector projectors $\{\Pi_s\}_{s=0}^{2^m - 1}$ ($\Pi_0 = \Pi_{\mathcal{C}}$), and for any full-rank state $\rho_Q$, let $p_C := \Tr[\Pi_0\rho_Q]$ and $p_{s(i,\alpha)} := \Tr[\Pi_{s(i,\alpha)}\rho_Q]$ denote the populations of the codespace and of the syndrome sector $s(i,\alpha)$ triggered by $\sigma_i^\alpha$ ($\sigma_i^\alpha \Pi_0 \sigma_i^\alpha = \Pi_{s(i,\alpha)}$). Then, \emph{unconditionally for all finite $p_C, p_{s(i,\alpha)} > 0$, arbitrary higher-weight support, and arbitrary syndrome degeneracy},
     \begin{equation}
     \label{eq:exact_dp_pauli}
@@ -174,7 +173,7 @@ Let $\mathcal{C} \subset (\mathbb{C}^2)^{\otimes N}$ be the codespace of an $[[N
     whose lower bound scales strictly extensively as $\Theta(N)$ (yielding $\dot{\Sigma}_{\mathrm{noise}}^{\mathrm{dep}}(\rho_Q) = \Omega(N)$) for all $N \to \infty$ at any fixed check defect density $\bar{p}_* < 1/2$, even when global codespace population $p_C \to 0$ exponentially. Regarding Eq.~\eqref{eq:exact_dp_pauli}:
     \begin{itemize}
         \item For a weight-1-stabilizer-free $d \ge 2$ stabilizer code, $s(i,\alpha) \ne 0$ for all $(i,\alpha)$. As a sufficient condition, Eq.~\eqref{eq:exact_dp_pauli} is saturated with equality whenever $\rho_Q$ is syndrome-block-isotropic ($\rho_Q = \sum_s (p_s/2^K)\Pi_s$) and every non-codespace Pauli-connected syndrome pair $\{s, s\oplus s(i,\alpha)\}$ ($s \ne 0, s\oplus s(i,\alpha) \ne 0$) carries equal population $p_s = p_{s\oplus s(i,\alpha)}$---realized, for example, on symmetric full-support states of the perfect $[[5,1,3]]$ code (where all $2^4 - 1 = 15$ nonzero syndromes are weight-1 with population $p_q/3$ and $p_C = 1 - 5p_q$). (When some Pauli rates vanish, non-isotropic states commuting with the active jumps can also achieve equality.) Outside perfect syndrome coverage (e.g., $[[7,1,3]]$ Steane, where $42$ of $63$ nonzero syndromes are weight-$\ge 2$), zeroing higher-weight sectors makes $D(\sigma_i^\alpha\rho_Q\sigma_i^\alpha\|\rho_Q) = +\infty$ whenever an active Pauli jump ($\gamma_{i,\alpha} > 0$) maps a populated sector into an empty one (in particular, under strictly positive isotropic depolarizing noise on any proper support), while non-uniform full-rank steady states (such as those in Suite~1 where higher-weight populations decay with weight) retain a small positive remainder (whereas a fine-tuned syndrome-isotropic state with uniform non-codespace population $p_s = b$ for all $s \ne 0$ can still saturate Eq.~\eqref{eq:exact_dp_pauli}). For a degenerate weight-1 syndrome of multiplicity $g_s$ (e.g., $g_s = 4$ in $[[4,2,2]]$, or weight-2 boundary stabilizers yielding $23/27$ distinct weight-1 syndromes in rotated $[[9,1,3]]$), symmetric populations $p_{s(i,\alpha)} = g_s p_q/3$ reduce the logarithm asymptotically by $\ln g_s$ (e.g., $-\frac{3}{4}\ln 4 \approx -1.0397$ per qubit in $[[4,2,2]]$, with finite-rate Table~\ref{tab:suite1} difference $1.0373$).
-        \item For a classical $Z$-repetition memory, logical storage is restricted to states \emph{diagonal in the computational $Z$-basis} $\{|z\rangle\}_{z\in\{0,1\}^N}$ (incoherent mixtures near $\{|0^N\rangle, |1^N\rangle\}$, excluding coherent superpositions such as $|+\rangle_L$ where $Z_i|+\rangle_L = |-\rangle_L$). Consequently $[Z_i, \rho_{\mathrm{cl}}] = 0$ identically, so $D(Z_i\rho_{\mathrm{cl}}Z_i\|\rho_{\mathrm{cl}}) \equiv 0$, while $X_i$ and $Y_i$ map to the same bit-flip syndrome $s(i,X) = s(i,Y) \ne 0$ of population $p_{i,\mathrm{flip}}$. Now fix $N$ and compare any weight-1-stabilizer-free $d \ge 2$ quantum stabilizer code (so $s(i,\alpha) \ne 0$ for all $3N$ pairs $(i,\alpha)$) against an $N$-bit computational-$Z$-diagonal classical repetition memory under $Z$-biased Pauli noise $(\gamma_\perp, \gamma_\perp, \eta\gamma_\perp)$ with $\gamma_\perp > 0$ ($\Gamma_{\mathrm{tot}} = (\eta+2)\gamma_\perp$). Consider any one-parameter family ($p_q \to 0^+$ at fixed $N$) of full-rank states diagonal in a stabilizer-and-logical eigenbasis $\{|s,\ell\rangle\}$ (computational $Z$-basis for $\rho_{\mathrm{cl}}$) satisfying $p_C = 1 - O(p_q)$, first-order scaling $p_{s(i,\alpha),\ell} = c_{i,\alpha,\ell} p_q (1 + o(1))$ with $c_{i,\alpha,\ell} > 0$ bounded away from $0$ and $\infty$ for every \emph{nonzero} triggered weight-1 syndrome $s(i,\alpha) \ne 0$, and uniform adjacent-sector log-ratio regularity $|\ln(p_{s\oplus s(i,\alpha),\ell'}/p_{s,\ell})| = O(\ln(1/p_q))$ across all Pauli-connected eigenstates (automatically satisfied by Markovian syndrome-reset steady states with $p_s \asymp p_q^{w(s)}$). Then both lower and matching upper bounds converge to the exact fixed-$N$ asymptotic noise-dissipation slopes (distinct from recovery-inclusive $\dot{\Sigma}_{\mathrm{tot}}$):
+        \item For a classical $Z$-repetition memory, logical storage is restricted to states \emph{diagonal in the computational $Z$-basis} $\{|z\rangle\}_{z\in\{0,1\}^N}$ (incoherent mixtures near $\{|0^N\rangle, |1^N\rangle\}$, excluding coherent superpositions such as $|+\rangle_L$ where $Z_i|+\rangle_L = |-\rangle_L$). Consequently $[Z_i, \rho_{\mathrm{cl}}] = 0$ identically, so $D(Z_i\rho_{\mathrm{cl}}Z_i\|\rho_{\mathrm{cl}}) \equiv 0$, while $X_i$ and $Y_i$ map to the same bit-flip syndrome $s(i,X) = s(i,Y) \ne 0$ of population $p_{i,\mathrm{flip}}$. Now fix $N$ and compare any weight-1-stabilizer-free $d \ge 2$ quantum stabilizer code (so $s(i,\alpha) \ne 0$ for all $3N$ pairs $(i,\alpha)$) against an $N$-bit computational-$Z$-diagonal classical repetition memory under $Z$-biased Pauli noise $(\gamma_\perp, \gamma_\perp, \eta\gamma_\perp)$ with $\gamma_\perp > 0$ ($\Gamma_{\mathrm{tot}} = (\eta+2)\gamma_\perp$). Consider any one-parameter family ($p_q \to 0^+$ at fixed $N$) of full-rank states diagonal in a joint eigenbasis $\{|s,\ell\rangle\}$ of the checks and of a complete set of commuting logical Pauli operators (computational $Z$-basis for $\rho_{\mathrm{cl}}$) satisfying $p_C = 1 - O(p_q)$, first-order scaling $p_{s(i,\alpha),\ell} = c_{i,\alpha,\ell} p_q (1 + o(1))$ with $c_{i,\alpha,\ell} > 0$ bounded away from $0$ and $\infty$ for every \emph{nonzero} triggered weight-1 syndrome $s(i,\alpha) \ne 0$, and uniform adjacent-sector log-ratio regularity $|\ln(p_{s\oplus s(i,\alpha),\ell'}/p_{s,\ell})| = O(\ln(1/p_q))$ across all Pauli-connected eigenstates (automatically satisfied by Markovian syndrome-reset steady states with $p_s \asymp p_q^{w(s)}$). Then both lower and matching upper bounds converge to the exact fixed-$N$ asymptotic noise-dissipation slopes (distinct from recovery-inclusive $\dot{\Sigma}_{\mathrm{tot}}$):
         \begin{equation}
         \label{eq:biased_ratio}
         \frac{\lim_{p_q\to 0^+}\dot{\Sigma}_{\mathrm{noise}}^{\mathrm{QEC}}(\rho_Q)/[N\ln(1/p_q)]}{\lim_{p_q\to 0^+}\dot{\Sigma}_{\mathrm{noise}}^{\mathrm{cl},Z}(\rho_{\mathrm{cl}})/[N\ln(1/p_q)]} = \frac{\gamma_X + \gamma_Y + \gamma_Z}{\gamma_X + \gamma_Y} = 1 + \frac{\eta}{2},
@@ -283,7 +282,7 @@ Let $H_0 = -\sum_{a=1}^M J_a S_a$ be a local commuting stabilizer Hamiltonian on
         \dot{\Sigma}_{\mathrm{tot}}^{\mathrm{dep}} \ge \frac{3}{4}d^2\gamma f(p_c) = \Omega\!\left(\gamma\,\frac{(1 - 2 p_c)\ln[(1 - p_c)/p_c]}{[\ln(p_c/p_{\min})]^2}\,[\ln(c_1\gamma\tau_L)]^2\right),
         \end{equation}
         reflecting the 2D Bravyi--Poulin--Terhal area law $N_{\mathrm{act}} = \Omega(d^2)$~\cite{bravyi2010} (where $\frac{3}{4}f(p_c)$ is the coefficient of $\gamma d^2$, giving asymptotic constant $3f(p_c)/[\ln(p_c/p_{\min})]^2$ on $\gamma[\ln(c_1\gamma\tau_L)]^2$ for fixed $p_{\min} < p_c < 1/2$ as $\tau_L \to \infty$). In particular, within the local per-check cooling architecture of Part~(1) (in syndrome coordinates; geometric locality of the corresponding lattice recovery jumps requires a separate architectural analysis) at any fixed finite $\Delta_{\mathrm{cool}} > \ln[(1-p_c)/p_c]$, Eq.~\eqref{eq:local_affinity_cond} enforces $\bar{p}_* > (1 + e^{\Delta_{\mathrm{cool}}})^{-1} =: p_{\min}$ uniformly for all $d$, requiring the quadratic $[\ln(\gamma\tau_L)]^2$ lower bound~\eqref{eq:2d_quad} under the stated logical-failure hypothesis without any global normalization obstruction.
-        \item \emph{(b) Unconstrained $\bar{p}_* \to 0^+$ at fixed $d \ge 3$:} $\ln(p_c/\bar{p}_*) \ge \frac{2}{d+1}\ln(c_1\gamma\tau_L)$ yields linear scaling $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{dep}} = \Omega(\gamma\frac{d^2}{d+1}\ln(c_1\gamma\tau_L))$, which within local per-check cooling~\eqref{eq:local_affinity_cond} requires a diverging cooling affinity $\Delta_{\mathrm{cool}} = \beta_{\mathrm{cool}}\omega_{\mathrm{cool}} > \ln[(1-\bar{p}_*)/\bar{p}_*] \ge \frac{2}{d+1}\ln(c_1\gamma\tau_L) - O(1)$ (via either decreasing pump temperature or increasing pump energy gap; and even stronger $\Delta_{\mathrm{cool}} > \ln(p_C/p_\alpha)$ in global-syndrome cooling).
+        \item \emph{(b) Unconstrained $\bar{p}_* \to 0^+$ at fixed $d \ge 3$:} $\ln(p_c/\bar{p}_*) \ge \frac{2}{d+1}\ln(c_1\gamma\tau_L)$ yields linear scaling $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{dep}} = \Omega(\gamma\frac{d^2}{d+1}\ln(c_1\gamma\tau_L))$, which within local per-check cooling~\eqref{eq:local_affinity_cond} requires a diverging cooling affinity $\Delta_{\mathrm{cool}} = \beta_{\mathrm{cool}}\omega_{\mathrm{cool}} > \ln[(1-\bar{p}_*)/\bar{p}_*] \ge \frac{2}{d+1}\ln(c_1\gamma\tau_L) - O(1)$ (via either decreasing pump temperature or increasing pump energy gap).
     \end{itemize}
 \end{enumerate}
 \end{theorem}
@@ -454,9 +453,250 @@ Our theorems establish a continuous-time thermodynamic architecture for fault-to
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\bibliographystyle{unsrtnat}
-\bibliography{refs}
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Dennis et~al.(2002)Dennis, Kitaev, Landahl, and Preskill]{dennis2002}
+Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill.
+\newblock Topological quantum memory.
+\newblock \emph{Journal of Mathematical Physics}, 43:\penalty0 4452--4505,
+  2002.
+\newblock \doi{10.1063/1.1499754}.
+
+\bibitem[Terhal(2015)]{terhal2015}
+Barbara~M. Terhal.
+\newblock Quantum error correction for quantum memories.
+\newblock \emph{Reviews of Modern Physics}, 87:\penalty0 307--346, 2015.
+\newblock \doi{10.1103/RevModPhys.87.307}.
+
+\bibitem[Brown et~al.(2016)Brown, Loss, Pachos, Self, and Wootton]{brown2016}
+Benjamin~J. Brown, Daniel Loss, Jiannis~K. Pachos, Chris~N. Self, and James~R.
+  Wootton.
+\newblock Quantum memories at finite temperature.
+\newblock \emph{Reviews of Modern Physics}, 88:\penalty0 045005, 2016.
+\newblock \doi{10.1103/RevModPhys.88.045005}.
+
+\bibitem[Bravyi and Terhal(2009)]{bravyi2009}
+Sergey Bravyi and Barbara Terhal.
+\newblock A no-go theorem for a two-dimensional self-correcting quantum memory
+  based on stabilizer codes.
+\newblock \emph{New Journal of Physics}, 11:\penalty0 043029, 2009.
+\newblock \doi{10.1088/1367-2630/11/4/043029}.
+
+\bibitem[Bravyi et~al.(2010)Bravyi, Poulin, and Terhal]{bravyi2010}
+Sergey Bravyi, David Poulin, and Barbara Terhal.
+\newblock Tradeoffs for reliable quantum information storage in {2D} systems.
+\newblock \emph{Physical Review Letters}, 104:\penalty0 050503, 2010.
+\newblock \doi{10.1103/PhysRevLett.104.050503}.
+
+\bibitem[Hastings(2011)]{hastings2011}
+Matthew~B. Hastings.
+\newblock Topological order at nonzero temperature.
+\newblock \emph{Physical Review Letters}, 107:\penalty0 210501, 2011.
+\newblock \doi{10.1103/PhysRevLett.107.210501}.
+
+\bibitem[Alicki et~al.(2009)Alicki, Fannes, and Horodecki]{alicki2009}
+R.~Alicki, M.~Fannes, and M.~Horodecki.
+\newblock On thermalization in {Kitaev's} {2D} model.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  42:\penalty0 065303, 2009.
+\newblock \doi{10.1088/1751-8113/42/6/065303}.
+
+\bibitem[Kastoryano and Temme(2013)]{kastoryano2013}
+Michael~J. Kastoryano and Kristan Temme.
+\newblock Quantum logarithmic {Sobolev} inequalities and rapid mixing.
+\newblock \emph{Journal of Mathematical Physics}, 54:\penalty0 052202, 2013.
+\newblock \doi{10.1063/1.4804995}.
+
+\bibitem[Capel et~al.(2018)Capel, Lucia, and P{\'e}rez-Garc{\'i}a]{capel2018}
+{\'A}ngela Capel, Angelo Lucia, and David P{\'e}rez-Garc{\'i}a.
+\newblock Quantum conditional relative entropy and quasi-factorization of the
+  relative entropy.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  51:\penalty0 484001, 2018.
+\newblock \doi{10.1088/1751-8121/aae4cf}.
+
+\bibitem[Bardet et~al.(2024)Bardet, Capel, Gao, Lucia, P{\'e}rez-Garc{\'i}a,
+  and Rouz{\'e}]{bardet2024}
+Ivan Bardet, {\'A}ngela Capel, Li~Gao, Angelo Lucia, David
+  P{\'e}rez-Garc{\'i}a, and Cambyse Rouz{\'e}.
+\newblock Entropy decay for {Davies} semigroups of a one dimensional quantum
+  lattice.
+\newblock \emph{Communications in Mathematical Physics}, 405:\penalty0 42,
+  2024.
+\newblock \doi{10.1007/s00220-023-04869-5}.
+
+\bibitem[Stengele et~al.(2026{\natexlab{a}})Stengele, Capel, Gao, Lucia,
+  P{\'e}rez-Garc{\'i}a, P{\'e}rez-Hern{\'a}ndez, Rouz{\'e}, and
+  Warzel]{stengele2026}
+Sebastian Stengele, {\'A}ngela Capel, Li~Gao, Angelo Lucia, David
+  P{\'e}rez-Garc{\'i}a, Antonio P{\'e}rez-Hern{\'a}ndez, Cambyse Rouz{\'e}, and
+  Simone Warzel.
+\newblock Modified logarithmic {Sobolev} inequalities for {CSS} codes.
+\newblock \emph{Communications in Mathematical Physics}, 407:\penalty0 195,
+  2026{\natexlab{a}}.
+\newblock \doi{10.1007/s00220-026-05654-w}.
+
+\bibitem[Stengele et~al.(2026{\natexlab{b}})Stengele, Capel, Gao, Lucia,
+  P{\'e}rez-Garc{\'i}a, P{\'e}rez-Hern{\'a}ndez, Rouz{\'e}, and
+  Warzel]{stengele2026qd}
+Sebastian Stengele, {\'A}ngela Capel, Li~Gao, Angelo Lucia, David
+  P{\'e}rez-Garc{\'i}a, Antonio P{\'e}rez-Hern{\'a}ndez, Cambyse Rouz{\'e}, and
+  Simone Warzel.
+\newblock Modified logarithmic {Sobolev} inequalities for {Abelian} quantum
+  double models, 2026{\natexlab{b}}.
+
+\bibitem[Fowler et~al.(2012)Fowler, Mariantoni, Martinis, and
+  Cleland]{fowler2012}
+Austin~G. Fowler, Matteo Mariantoni, John~M. Martinis, and Andrew~N. Cleland.
+\newblock Surface codes: Towards practical large-scale quantum computation.
+\newblock \emph{Physical Review A}, 86:\penalty0 032324, 2012.
+\newblock \doi{10.1103/PhysRevA.86.032324}.
+
+\bibitem[Shtanko et~al.(2025)Shtanko, Liu, Lieu, Gorshkov, and
+  Albert]{shtanko2025}
+Oles Shtanko, Yu-Jie Liu, Simon Lieu, Alexey~V. Gorshkov, and Victor~V. Albert.
+\newblock Bounds on autonomous quantum error correction.
+\newblock \emph{Quantum}, 9:\penalty0 1804, 2025.
+\newblock \doi{10.22331/q-2025-07-22-1804}.
+
+\bibitem[Kumar and Weimer(2026)]{kumar2026}
+Sanjeev Kumar and Hendrik Weimer.
+\newblock Self-correction phase transition in the dissipative toric code, 2026.
+
+\bibitem[Horowitz and Jacobs(2015)]{horowitz2015}
+Jordan~M. Horowitz and Kurt Jacobs.
+\newblock Energy cost of controlling mesoscopic quantum systems.
+\newblock \emph{Physical Review Letters}, 115:\penalty0 130501, 2015.
+\newblock \doi{10.1103/PhysRevLett.115.130501}.
+
+\bibitem[Haack and Joye(2024)]{haack2024}
+G{\'e}raldine Haack and Alain Joye.
+\newblock Entropy production of quantum reset models, 2024.
+
+\bibitem[Danageozian et~al.(2022)Danageozian, Wilde, and
+  Buscemi]{danageozian2022}
+Arshag Danageozian, Mark~M. Wilde, and Francesco Buscemi.
+\newblock Thermodynamic constraints on quantum information gain and error
+  correction: A triple trade-off.
+\newblock \emph{PRX Quantum}, 3:\penalty0 020318, 2022.
+\newblock \doi{10.1103/PRXQuantum.3.020318}.
+
+\bibitem[Fellous-Asiani et~al.(2021)Fellous-Asiani, Chai, Whitney,
+  Auff{\`e}ves, and Ng]{fellous2021}
+Marco Fellous-Asiani, Jing~Hao Chai, Robert~S. Whitney, Alexia Auff{\`e}ves,
+  and Hui~Khoon Ng.
+\newblock Limitations in quantum computing from resource constraints.
+\newblock \emph{PRX Quantum}, 2:\penalty0 040335, 2021.
+\newblock \doi{10.1103/PRXQuantum.2.040335}.
+
+\bibitem[Fellous-Asiani et~al.(2023)Fellous-Asiani, Chai, Thonnart, Ng,
+  Whitney, and Auff{\`e}ves]{fellous2023}
+Marco Fellous-Asiani, Jing~Hao Chai, Yvain Thonnart, Hui~Khoon Ng, Robert~S.
+  Whitney, and Alexia Auff{\`e}ves.
+\newblock Optimizing resource efficiencies for scalable full-stack quantum
+  computers.
+\newblock \emph{PRX Quantum}, 4:\penalty0 040319, 2023.
+\newblock \doi{10.1103/PRXQuantum.4.040319}.
+
+\bibitem[Czartowski and Binder(2026)]{czartowski2026}
+Jakub Czartowski and Felix~C. Binder.
+\newblock Energetic costs of subspace quantum error correction, 2026.
+
+\bibitem[Knill and Laflamme(1997)]{knill1997}
+Emanuel Knill and Raymond Laflamme.
+\newblock Theory of quantum error-correcting codes.
+\newblock \emph{Physical Review A}, 55:\penalty0 900--911, 1997.
+\newblock \doi{10.1103/PhysRevA.55.900}.
+
+\bibitem[Horodecki et~al.(2005)Horodecki, Oppenheim, and Winter]{horodecki2005}
+Micha{\l} Horodecki, Jonathan Oppenheim, and Andreas Winter.
+\newblock Partial quantum information.
+\newblock \emph{Nature}, 436:\penalty0 673--676, 2005.
+\newblock \doi{10.1038/nature03909}.
+
+\bibitem[del Rio et~al.(2011)del Rio, {\AA}berg, Renner, Dahlsten, and
+  Vedral]{delrio2011}
+L{\'i}dia del Rio, Johan {\AA}berg, Renato Renner, Oscar Dahlsten, and Vlatko
+  Vedral.
+\newblock The thermodynamic meaning of negative entropy.
+\newblock \emph{Nature}, 474:\penalty0 61--63, 2011.
+\newblock \doi{10.1038/nature10123}.
+
+\bibitem[Alicki et~al.(2010)Alicki, Horodecki, Horodecki, and
+  Horodecki]{alicki2010}
+R.~Alicki, M.~Horodecki, P.~Horodecki, and R.~Horodecki.
+\newblock On thermal stability of topological qubit in {Kitaev's} {4D} model.
+\newblock \emph{Open Systems \& Information Dynamics}, 17:\penalty0 1--20,
+  2010.
+\newblock \doi{10.1142/S1230161210000023}.
+
+\bibitem[Hayden(2026)]{hayden2026}
+Patrick Hayden.
+\newblock Robust passive quantum memory in three dimensions, part {I}: Thermal
+  and zero-temperature perturbative stability, 2026.
+
+\bibitem[Spohn(1978)]{spohn1978}
+Herbert Spohn.
+\newblock Entropy production for quantum dynamical semigroups.
+\newblock \emph{Journal of Mathematical Physics}, 19:\penalty0 1227--1230,
+  1978.
+\newblock \doi{10.1063/1.523789}.
+
+\bibitem[Landi and Paternostro(2021)]{landi2021}
+Gabriel~T. Landi and Mauro Paternostro.
+\newblock Irreversible entropy production: From classical to quantum.
+\newblock \emph{Reviews of Modern Physics}, 93:\penalty0 035008, 2021.
+\newblock \doi{10.1103/RevModPhys.93.035008}.
+
+\bibitem[Lieb and Ruskai(1973)]{lieb1973}
+Elliott~H. Lieb and Mary~Beth Ruskai.
+\newblock Proof of the strong subadditivity of quantum-mechanical entropy.
+\newblock \emph{Journal of Mathematical Physics}, 14:\penalty0 1938--1941,
+  1973.
+\newblock \doi{10.1063/1.1666274}.
+
+\bibitem[Winter(2016)]{winter2016}
+Andreas Winter.
+\newblock Tight uniform continuity bounds for quantum entropies: Conditional
+  entropy, relative entropy distance and energy constraints.
+\newblock \emph{Communications in Mathematical Physics}, 347:\penalty0
+  291--313, 2016.
+\newblock \doi{10.1007/s00220-016-2609-8}.
+
+\bibitem[Gao and Rouz{\'e}(2022)]{gao2022}
+Li~Gao and Cambyse Rouz{\'e}.
+\newblock Complete entropic inequalities for quantum {Markov} chains.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 245:\penalty0
+  183--238, 2022.
+\newblock \doi{10.1007/s00205-022-01785-1}.
+
+\bibitem[Araki and Lieb(1970)]{araki1970}
+Huzihiro Araki and Elliott~H. Lieb.
+\newblock Entropy inequalities.
+\newblock \emph{Communications in Mathematical Physics}, 18:\penalty0 160--170,
+  1970.
+\newblock \doi{10.1007/BF01646092}.
+
+\bibitem[Weinstein et~al.(2019)Weinstein, Ortiz, and Nussinov]{weinstein2019}
+Zack Weinstein, Gerardo Ortiz, and Zohar Nussinov.
+\newblock Universality classes of stabilizer code hamiltonians.
+\newblock \emph{Physical Review Letters}, 123:\penalty0 230503, 2019.
+\newblock \doi{10.1103/PhysRevLett.123.230503}.
+
+\bibitem[Lundow and Markstr{\"o}m(2023)]{lundow2023}
+P.~H. Lundow and K.~Markstr{\"o}m.
+\newblock Revising the universality class of the four-dimensional {Ising}
+  model.
+\newblock \emph{Nuclear Physics B}, 993:\penalty0 116256, 2023.
+\newblock \doi{10.1016/j.nuclphysb.2023.116256}.
+
+\end{thebibliography}
 
 \end{document}

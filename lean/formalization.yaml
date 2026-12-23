@@ -1,0 +1,380 @@
+version: v0.4
+project:
+  name: >-
+    Entropy production of noise and recovery in quantum error correction
+  description: >-
+    Compared theorems on the entropy production of generators in GKLS form that act on a memory of N qubits,
+    with recovery and ancillas. (1) For states of full rank, tracing out the ancilla can only lower the
+    entropy production of the noise, and for local reset noise and Pauli noise the entropy production is a
+    sum of relative entropies, weighted with the rates. (2) For depolarizing noise at rate gamma > 0 the
+    forward part of the entropy production is at most N gamma ln 2 in every fully separable state and at
+    most 2 N gamma ln 2 in every state. Every logical state of a stabilizer code of distance at least two
+    without a stabilizer of weight one attains the bound 2 N gamma ln 2. For states of full rank the
+    populations of the syndrome sectors and the defect probabilities of single checks give lower bounds for
+    the entropy production of Pauli noise. (3) Under Pauli noise with the rates g, g, eta g for X, Y, Z,
+    where g > 0 and eta >= 0, the ratio of the entropy productions of the noise in a quantum and a classical
+    memory tends to 1 + eta/2 as the error probability goes to zero. The quantum memory is a stabilizer code
+    of distance at least two without a stabilizer of weight one, and the classical memory has checks made of
+    Z only that touch every qubit. This is for two families of states of full rank, each diagonal in a fixed
+    eigenbasis of its own checks that the one-qubit Pauli operators permute up to phases, and with the
+    conditions of the paper on the populations. (4) For generalized amplitude damping the entropy flux into
+    the bath, that is beta times the heat, is an exact function of the mean excitation. It is a floor for
+    the entropy production of states of full rank if the noise does not lower the entropy of the state,
+    which is a hypothesis. (5) Given a positive constant of the complete modified logarithmic Sobolev
+    inequality, which is a hypothesis, there is a lower bound for the entropy production plus the loss of
+    correlation with a reference system in terms of the stored coherent information. Given a positive
+    constant of the ordinary inequality, also a hypothesis, there is one for the entropy production in terms
+    of the measured checks. Without recovery the relative entropy to the invariant state (ordinary
+    inequality) and the coherent information (complete inequality) have upper bounds that decay
+    exponentially. (6) The cost of cooling a syndrome, and, for depolarizing noise on N = d^2 qubits, given
+    the lower bound of the paper for the logical failure rate at distance d, which is a hypothesis, and a
+    mean defect density below a threshold p_c < 1/2, a lower bound that grows like the square of the
+    logarithm of the lifetime at a fixed floor for the defect density. (7) The constant of the ordinary
+    inequality is at most every rate with which a traceless Hermitian matrix that is not zero decays. For
+    generators that are self-adjoint for a weighted inner product the spectral gap is such a rate. If the
+    rate falls exponentially in a power of the size, which is a hypothesis, the lower bound from the
+    inequality collapses, for families whose number of qubits and norm of the Hamiltonian grow at most like
+    a power of the size. In the theorems with ancillas (3.1 (1), 3.4 (1) and (2), 3.5 (2), 3.6 (1)) a
+    recovery enters only as a finite family of linear maps E_k with reference states s_k of full rank,
+    through the sum of the trace expressions -Tr E_k(rho) (ln rho - ln s_k). That this sum is not negative
+    in the given state is a hypothesis. It is an entropy production if the maps are GKLS generators with the
+    invariant states s_k.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math-ph]
+  msc2020: [81P73, 81P17, 81S22, 82C10, 94A17]
+sources:
+- title: "Entanglement Doubles the Forward-Divergence Component of Depolarizing Dissipation in Quantum Error Correction"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25472447"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25472447
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The formalization covers the numbered parts of Theorems 3.1, 3.2, 3.4, 3.5
+    and 3.6. Examples, numerical results and cited remarks inside the theorems are not formalized,
+    WHAT_TO_READ.md lists them.
+- title: "Entropy production for quantum dynamical semigroups"
+  authors: [Herbert Spohn]
+  id: "10.1063/1.523789"
+  type: paper
+  location: https://doi.org/10.1063/1.523789
+  relationship: independently-proves
+  note: >-
+    J. Math. Phys. 19 (1978), 1227-1230. The entropy production of a generator and its sign. Proved in
+    the library as the compared theorem spohn, for an invariant state and an initial state of full rank.
+- title: "Quantum logarithmic Sobolev inequalities and rapid mixing"
+  authors: [Michael J. Kastoryano, Kristan Temme]
+  id: "10.1063/1.4804995"
+  type: paper
+  location: https://doi.org/10.1063/1.4804995
+  relationship: independently-proves
+  note: >-
+    J. Math. Phys. 54 (2013), 052202. The constant of the modified logarithmic Sobolev inequality is at
+    most the spectral gap (Theorem 16). Proved in the library in the form of
+    mlsi_le_gap, for every rate with which a traceless Hermitian matrix that is not zero decays.
+- title: "Tight Uniform Continuity Bounds for Quantum Entropies: Conditional Entropy, Relative Entropy Distance and Energy Constraints"
+  authors: [Andreas Winter]
+  id: "10.1007/s00220-016-2609-8"
+  type: paper
+  location: https://doi.org/10.1007/s00220-016-2609-8
+  relationship: background
+  note: >-
+    Commun. Math. Phys. 347 (2016), 291-313. The continuity bound for the conditional entropy. Proved in
+    the library in the form that Theorem 3.2 (1) uses.
+- title: "Modified Logarithmic Sobolev Inequalities for CSS Codes"
+  authors: [Sebastian Stengele, Ángela Capel, Li Gao, Angelo Lucia, David Pérez-García, Antonio Pérez-Hernández, Cambyse Rouzé, Simone Warzel]
+  id: "10.1007/s00220-026-05654-w"
+  type: paper
+  location: https://doi.org/10.1007/s00220-026-05654-w
+  relationship: background
+  note: >-
+    Commun. Math. Phys. 407 (2026), 195. The formalized paper cites it for the uniform constant of
+    two-dimensional toric and surface codes. Lean does not state this theorem, uniform_floor takes the
+    constant as a hypothesis.
+- title: "Modified logarithmic Sobolev inequalities for Abelian quantum double models"
+  authors: [Sebastian Stengele, Ángela Capel, Li Gao, Angelo Lucia, David Pérez-García, Antonio Pérez-Hernández, Cambyse Rouzé, Simone Warzel]
+  id: "arXiv:2605.19640"
+  type: paper
+  location: https://arxiv.org/abs/2605.19640
+  relationship: background
+  note: >-
+    Cited in the same way for two-dimensional Abelian quantum doubles. Not stated in Lean.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: MemoryThermodynamicsChallenge
+  solution_module: MemoryThermodynamicsSolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Entropy production of noise and recovery in quantum error correction
+  abstract: >-
+    Machine-checked proofs of the numbered parts of the five theorems of the source paper. For depolarizing
+    noise the forward part of the entropy production is at most N gamma ln 2 in every fully separable state
+    and at most 2 N gamma ln 2 in every state. Every logical state of a stabilizer code of distance at least
+    two without a stabilizer of weight one attains 2 N gamma ln 2. Further theorems give identities and
+    lower bounds for local reset noise, Pauli noise and generalized amplitude damping, lower bounds from the
+    modified logarithmic Sobolev inequalities, the cost of cooling a syndrome, and the collapse of one of
+    these bounds when a decay rate of the noise, such as the spectral gap of a self-adjoint generator, falls
+    exponentially in a power of the size, for families whose number of qubits and norm of the Hamiltonian
+    grow at most like a power of the size. Hypotheses, as in the paper, are positive constants of the two
+    Sobolev inequalities, the lower bound for the logical failure rate, the fall of that decay rate, that
+    the noise does not lower the entropy of the state where the entropy flux becomes a floor, the form of
+    the family of states in the limit of small error probability, and that the sum of the trace expressions
+    of the recovery maps in the given state is not negative.
+status:
+  completeness: complete
+  scope: >-
+    The 49 compared theorems are Spohn's inequality and the numbered parts of Theorems 3.1, 3.2, 3.4,
+    3.5 and 3.6 of the paper. Theorem 3.6 (3) has no statement of its own, because the theorems it
+    refers to have no hypothesis on geometry. In Theorem 3.6 (1) the uniform constant is a hypothesis.
+    That two-dimensional toric and surface codes and Abelian quantum doubles have one is the cited
+    theorem, and Lean does not state it. Not formalized are the examples of codes with their numbers of
+    syndromes, the numbers from the simulations, the window 2^N e^(-Delta) << 1 for a global syndrome
+    reset, the area law, whether the recovery jumps are local on the lattice, the cited remark on positive
+    constants of the complete inequality, that a free-energy bottleneck closes the gap, the lifetimes and
+    the critical temperature of the 4D and 3D memories, and further remarks. WHAT_TO_READ.md has the full
+    list. The library also proves that the hypotheses of Theorem 3.6 (2) and those on
+    codes in Theorem 3.2 can hold together. These examples are not compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    In the theorems with ancillas the recovery is a finite family of linear maps with reference states of
+    full rank. The one other assumption is that the sum of their trace expressions entProd in the given
+    state is not negative. This sum is an entropy production if the maps are GKLS generators with these
+    invariant states. The noise in Theorem 3.4 is any generator in GKLS form that leaves the Gibbs state
+    invariant, except in spectator_invariance, which does not ask for it. The spectral gap enters as a rate
+    with which a traceless Hermitian matrix that is not zero decays. For a generator that is not
+    self-adjoint for a weighted inner product the gap need not be such a rate. The surface code in Theorem
+    3.5 (2) enters only through the number of qubits d^2, the assumed lower bound for the logical failure
+    rate with the distance d, and the assignment of a check to each one-qubit Pauli operator. The threshold
+    in Theorem 3.2 (1) is stated as a number between 0.16177 and 0.16178. CLAIM_MAP.tsv lists the conditions
+    of each theorem.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: MemoryThermodynamics
+  statements:
+  - source: "Section 2, Eq. (2): Spohn's inequality. GKLS generator with an invariant state of full rank, initial state of full rank. The rate is minus the derivative of the relative entropy at time zero."
+    lean: MemoryThermodynamics.spohn
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.1 (1): tracing out the ancilla. GKLS generator with an invariant state of full rank. For every joint state of full rank. Recovery: any linear maps on system and ancilla, with reference states of full rank, for which the sum of the trace expressions entProd is not negative in this state. For GKLS generators with invariant states of full rank this sum is their entropy production, and spohn gives the sign. The exact excess is minus the derivative of the mutual information under the noise."
+    lean: MemoryThermodynamics.ancilla_tracing
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.1 (2): the Jeffreys identity for local reset noise. For every state of full rank. Real rates, one-qubit reference states of full rank."
+    lean: MemoryThermodynamics.jeffreys
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.1 (2): reset noise is a GKLS generator with the product state as invariant state. Rates that are not negative, one-qubit states of full rank."
+    lean: MemoryThermodynamics.resetNoise_thermal
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.1 (3): the identity for local Pauli noise. For every state of full rank. Real rates."
+    lean: MemoryThermodynamics.pauli_identity
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.1 (3): Pauli noise is a GKLS generator with the maximally mixed state as invariant state. Rates that are not negative."
+    lean: MemoryThermodynamics.pauliNoise_thermal
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.1 (3): depolarizing noise, forward and reverse part. For every state of full rank. Pauli rates gamma_i/4 with real gamma_i."
+    lean: MemoryThermodynamics.depolarizing_split
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the separable ceiling N gamma ln 2. Fully separable states, gamma >= 0. The inequality S(i | rest) >= 0 is proved, not cited."
+    lean: MemoryThermodynamics.separable_ceiling
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): classical states are separable. States that are diagonal in the computational basis."
+    lean: MemoryThermodynamics.classical_separable
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): S(i | rest) = -S(rho_i) for every logical state. For a code of any dimension >= 1 and distance at least two. Pure and mixed logical states."
+    lean: MemoryThermodynamics.code_condEntropy
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): one qubit and the reference decouple. For a code of any dimension >= 1 and distance at least two. Every extension of a logical state by a finite reference system."
+    lean: MemoryThermodynamics.reference_decoupling
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the universal upper bound 2 N gamma ln 2. gamma > 0. The bound is for all states. For a code of distance at least two a logical state attains it exactly when all one-qubit marginals are maximally mixed."
+    lean: MemoryThermodynamics.universal_maximum
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): stabilizer codes, when the marginals are maximally mixed. Stabilizer codes of distance at least two: exactly when no stabilizer has weight one."
+    lean: MemoryThermodynamics.stabilizer_marginals
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1), title and abstract: S(i | rest) = -ln 2 and the forward part 2 N gamma ln 2. Every logical state, pure or mixed, of a stabilizer code of distance at least two without a stabilizer of weight one. For gamma > 0 this is twice the separable ceiling."
+    lean: MemoryThermodynamics.stabilizer_forward_maximum
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the floor near the code space. States within trace distance epsilon of a logical state with maximally mixed one-qubit marginals, distance at least two, gamma >= 0. Winter's continuity bound is proved in the form used here."
+    lean: MemoryThermodynamics.continuity_floor
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the correction reaches ln 2 at one epsilon_0. For epsilon >= 0. The root lies between 0.16177 and 0.16178; the paper prints 0.16177."
+    lean: MemoryThermodynamics.continuity_threshold
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the forward divergence is ln 2 - S(i | rest). For every state, also without full rank, as an extended real number."
+    lean: MemoryThermodynamics.forward_divergence
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): reset noise at finite temperature. Logical states with maximally mixed one-qubit marginals, distance at least two. The reverse divergence is infinite."
+    lean: MemoryThermodynamics.thermal_reset_floor
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the forward part is a floor for the entropy production. For every state of full rank. gamma >= 0."
+    lean: MemoryThermodynamics.entanglementPart_le_entProd
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): the sector bound. For every state of full rank. Every stabilizer code, rates that are not negative."
+    lean: MemoryThermodynamics.sector_bound
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): every one-qubit Pauli operator triggers a check. Stabilizer codes of distance at least two without a stabilizer of weight one."
+    lean: MemoryThermodynamics.anticommuting_check
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): the binary-check bound. For every state of full rank. Given for each one-qubit Pauli operator a check that anticommutes with it, and rates that are not negative. The form with the mean defect probability is for N > 0."
+    lean: MemoryThermodynamics.binary_check_bound
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): equality in the sector bound. Positive multiples of the projector on every sector, equal weights on the sectors outside the code space that a one-qubit Pauli operator connects. This is the sufficient condition of the paper. The equation for entProd holds for all real rates."
+    lean: MemoryThermodynamics.sector_bound_equality
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): a jump into an empty sector has infinite divergence. For every state and every stabilizer code."
+    lean: MemoryThermodynamics.sector_jump_infinite
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): infinite divergence on every proper support. For every state without full rank some one-qubit Pauli operator has infinite divergence. That the rate is then infinite for positive rates follows with the identity (5) of the paper, Lean states only the divergence."
+    lean: MemoryThermodynamics.proper_support_infinite
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): the slope at small error probability. Fixed N. A family of states of full rank, diagonal in one fixed eigenbasis of the checks that the one-qubit Pauli operators permute up to phases, with the three conditions of the paper on the populations. A Pauli operator that triggers no check leaves the states unchanged. The limit of entProd holds for all real rates."
+    lean: MemoryThermodynamics.slope_limit
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2), Eq. (13): the slopes of a quantum and a classical memory. Counts the rates of the Pauli operators that trigger a check. Together with slope_limit it gives the two limits. N > 0, rates (g, g, eta g) with g > 0 and eta >= 0. Quantum code: distance at least two, no stabilizer of weight one. Classical memory: checks made of Z only that touch every qubit."
+    lean: MemoryThermodynamics.slope_ratio
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): the computational basis is an eigenbasis for checks made of Z. Every set of checks made of Z only."
+    lean: MemoryThermodynamics.classical_eigenBasis
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (2), Eq. (13): the ratio 1 + eta/2. N > 0, rates (g, g, eta g) with g > 0 and eta >= 0. Both families fulfil the conditions of slope_limit for the same error probability. Quantum code: distance at least two, no stabilizer of weight one. Classical memory: checks made of Z only that touch every qubit. Both eigenbases are given."
+    lean: MemoryThermodynamics.biased_ratio
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the heat of generalized amplitude damping. The rates satisfy gamma_up = gamma_down e^(-beta omega). The exact formula for the entropy flux is for every state. The sign and the lower bound are for N > 0, beta omega > 0 and a positive total rate, the upper bound for beta omega >= 0 and gamma_down >= 0. The heat into the bath, times beta, is a floor for the entropy production of states of full rank if the noise does not lower the entropy of the state (hypothesis, as in the paper)."
+    lean: MemoryThermodynamics.damping_heat
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the heat of a code state, both normalizations of the rates. N > 0, gamma_up = gamma_down e^(-beta omega), states within trace distance epsilon of a state with maximally mixed one-qubit marginals."
+    lean: MemoryThermodynamics.damping_code
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the normalized heat current at low temperature. For every state, gamma_up = gamma_down e^(-beta omega), beta omega > 0 and a positive total rate: the current differs from the excitation w by at most N e^(-beta omega). The paper uses it for classical codes of constant weight w. Its joint limit beta omega >> ln N has no statement of its own."
+    lean: MemoryThermodynamics.damping_low_temperature
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.4 (1): the trade-off with a reference system. GKLS generator with an invariant state of full rank. The complete inequality with a constant alpha > 0 is a hypothesis, as in the paper. For every joint state of full rank. Recovery: any linear maps on system and ancilla, with reference states of full rank, for which the sum of the trace expressions entProd is not negative in this state. For GKLS generators with invariant states of full rank this sum is their entropy production, and spohn gives the sign."
+    lean: MemoryThermodynamics.reference_tradeoff
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.4 (2): the floor from the ordinary inequality. The ordinary inequality with a constant alpha > 0 is a hypothesis, as in the paper. Any GKLS generator that leaves the Gibbs state of the stabilizer Hamiltonian invariant, any set of checks, every joint state of full rank. Recovery: any linear maps on system and ancilla, with reference states of full rank, for which the sum of the trace expressions entProd is not negative in this state. For GKLS generators with invariant states of full rank this sum is their entropy production, and spohn gives the sign."
+    lean: MemoryThermodynamics.check_floor
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.4 (2): independent checks. For every state of full rank. No product of some of the checks is 1 or -1. The last inequality is for equal couplings on a nonempty set."
+    lean: MemoryThermodynamics.check_floor_independent
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.4 (3): a decoupled spectator. Both generators in GKLS form, states of full rank, the spectator in the invariant state of its own generator. The equation is for entProd, the reference state of the system need not be invariant."
+    lean: MemoryThermodynamics.spectator_invariance
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.4 (3): passive decay of the relative entropy. GKLS generator with an invariant state of full rank. The ordinary inequality with a constant alpha is a hypothesis. It gives a decay for alpha > 0. The Hamiltonian commutes with the invariant state, the initial state has full rank. The bound on the initial value is for a Gibbs state with beta >= 0."
+    lean: MemoryThermodynamics.passive_decay
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.4 (3): decay of the coherent information and the retention time. GKLS generator with an invariant state of full rank. The complete inequality with a constant alpha > 0 is a hypothesis, as in the paper. The Hamiltonian commutes with the invariant state. Initial state of full rank, finite reference system, threshold I_0 > 0."
+    lean: MemoryThermodynamics.passive_decay_coherent
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): cooling of the whole syndrome. The classical population model with positive populations and Gamma_+ > 0. The cap on the number of cooled sectors is for populations that sum to at most one, positive currents and p_C >= 1/2."
+    lean: MemoryThermodynamics.cooling_overhead
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the reversible limit. Fixed current J > 0, fixed positive populations."
+    lean: MemoryThermodynamics.reversible_limit
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): cooling check by check. Defect probability between 0 and 1, Gamma_+ > 0. The condition concerns one check only, so no size enters."
+    lean: MemoryThermodynamics.local_cooling
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the quantum recovery with paired reset jumps. For every state of full rank. Gamma_+ > 0. Includes the decomposition into the classical part and the weighted divergences between the logical states."
+    lean: MemoryThermodynamics.quantum_cooling
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the excess over the pinched state. Gamma_+ > 0. Under the recovery alone, for an initial state of full rank: the excess is the rate at which the coherence between the sectors decreases."
+    lean: MemoryThermodynamics.coherence_excess
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (2), Eq. (21): the floor under depolarizing noise with recovery and ancillas. For every joint state of full rank, N > 0, gamma >= 0, given for each one-qubit Pauli operator a check that anticommutes with it. Recovery: any linear maps on system and ancilla, with reference states of full rank, for which the sum of the trace expressions entProd is not negative in this state. For GKLS generators with invariant states of full rank this sum is their entropy production, and spohn gives the sign."
+    lean: MemoryThermodynamics.total_depolarizing_floor
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (2) (a): a floor for the defect density from local cooling. Gamma_+ > 0. Every check has a positive cooling current at the same affinity."
+    lean: MemoryThermodynamics.local_cooling_floor
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.5 (2): distance, lifetime and the quadratic scaling. The lower bound for the logical failure rate is a hypothesis, as in the paper. The other hypothesis on the entropy production is the conclusion of total_depolarizing_floor with N = d^2. p < p_c < 1/2 and c_1 gamma tau > 1. The quadratic bound needs a floor 0 < pmin <= p, and either d >= 3 or 2 ln(c_1 gamma tau) >= ln(p_c / pmin)."
+    lean: MemoryThermodynamics.lifetime_scaling
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.6 (1): families of codes with one constant of the ordinary inequality. The uniform constant is a hypothesis. That two-dimensional toric and surface codes and Abelian quantum doubles have one is the cited theorem, and Lean does not state it. For every family of stabilizer Hamiltonians, GKLS generators that leave the Gibbs states invariant, alpha_0 > 0 and states of full rank. The form with |A| c_0 needs independent checks and equal couplings on a nonempty set A. Recovery: any linear maps on system and ancilla, with reference states of full rank, for which the sum of the trace expressions entProd is not negative in this state. For GKLS generators with invariant states of full rank this sum is their entropy production, and spohn gives the sign."
+    lean: MemoryThermodynamics.uniform_floor
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.6 (2): the constant and the spectral gap. GKLS generator with an invariant state of full rank. The inequality of Kastoryano and Temme, proved here. The constant is at most every rate with which a traceless Hermitian matrix that is not zero decays. For generators that are self-adjoint for a weighted inner product the spectral gap is such a rate."
+    lean: MemoryThermodynamics.mlsi_le_gap
+    module: MemoryThermodynamicsChallenge
+    status: proved
+  - source: "Theorem 3.6 (2): collapse of the bound. The decay of the gap is a hypothesis, as in the paper. Linear size L >= 1, at most C' L^D qubits, norm of the Hamiltonian at most C' L^D, states of full rank."
+    lean: MemoryThermodynamics.mlsi_collapse
+    module: MemoryThermodynamicsChallenge
+    status: proved

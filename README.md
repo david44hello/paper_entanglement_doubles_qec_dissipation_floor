@@ -1,26 +1,33 @@
 # Entanglement Doubles the Forward-Divergence Component of Depolarizing Dissipation in Quantum Error Correction
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-
-- **Master record & proofs (MathFolio):** https://mathfolio.org/FCOLI.VYDJG
-- **Current public version:** v2 (2026-12-22; original v1: December 21, 2026)
-- **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25472447
-- **Zenodo v2 DOI:** https://doi.org/10.5281/zenodo.25511964
-- **Zenodo v1 DOI:** https://doi.org/10.5281/zenodo.25472448
-- **Cryptographic timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/main/timestamps)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v3` (2026-12-23)  
+**Permanent record:** https://mathpreprints.org/FCOLI.VYDJG  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25561010  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25472447
 
 ## Abstract
 
-Two-dimensional topological commuting stabilizer Hamiltonians lack macroscopic energy barriers by the Bravyi–Terhal no-go theorem, and standard translation-invariant 2D topological CSS and Abelian quantum-double Hamiltonians under local Davies baths exhibit rapid thermal mixing, forcing scalable low-dimensional quantum memories at nonzero temperature to rely on continuous active or autonomous error correction. We establish non-perturbative continuous-time entropy-production bounds directly from the Gorini–Kossakowski–Sudarshan–Lindblad (GKLS) master equation for arbitrary N-qubit quantum error-correcting codes coupled to local depolarizing, biased-Pauli, generalized amplitude-damping, or finite-temperature Davies baths alongside arbitrary thermally consistent recovery and ancillas. First, combining Spohn's entropy production, ancilla-tracing monotonicity, and Knill–Laflamme decoupling, we prove an exact local-reset Quantum Jeffreys identity on the reduced data state and show that every weight-1-stabilizer-free [[N,K,d >= 2]] stabilizer code satisfies S(i | Q\i) = −ln 2 across all pure and mixed logical states, saturating the forward-divergence component of depolarizing noise dissipation at its universal maximum 2Nγ ln 2 — strictly twice the Nγ ln 2 ceiling of every separable or classical state (with an explicit Winter-continuity lower bound near the codespace). Second, syndrome data processing yields an exact non-asymptotic syndrome-sector Pauli bound and a uniform-in-N binary-check bound; under Z-biased Pauli noise of bias η = γ_Z / γ_⊥ with adjacent-sector regularity, quantum codes incur an exact (1 + η/2)× steeper logarithmic noise-dissipation slope than computational-Z-diagonal classical memories, while under non-unital generalized amplitude damping (βω > 0) they incur extensive Θ(Nβω) entropy flux versus Θ(βω) for unbiased constant-weight classical codes of bounded weight w = O(1) in the joint regime βω ≫ ln N. Third, for finite-temperature Davies baths we prove an exact hardware-plus-information-loss trade-off (conditional on uniform complete MLSI) alongside unconditional active-patch ordinary-MLSI bounds, derive conditional quadratic [ln(γτ_L)]² scaling in 2D under local per-check cooling, and show how Peierls-barrier spectral-gap suppression collapses the MLSI lower-bound obstruction in 4D toric and 3D macroscopic-barrier codes. Double-precision simulations across five-qubit, Steane, rotated surface, and 2D/4D toric Glauber sweeps (up to N = 3,750 qubits) together with independent CPU cross-checks confirm every exact identity and corroborate the finite-size 2D-versus-4D thermal transition.
+Two-dimensional topological commuting stabilizer Hamiltonians lack macroscopic energy barriers by the Bravyi–Terhal no-go theorem, and standard translation-invariant 2D topological CSS and Abelian quantum-double Hamiltonians under local Davies baths exhibit rapid thermal mixing, forcing scalable low-dimensional quantum memories at nonzero temperature to rely on continuous active or autonomous error correction. We establish non-perturbative continuous-time entropy-production bounds directly from the Gorini–Kossakowski–Sudarshan–Lindblad (GKLS) master equation for arbitrary N-qubit quantum error-correcting codes coupled to local depolarizing, biased-Pauli, generalized amplitude-damping, or finite-temperature Davies baths alongside arbitrary thermally consistent recovery and ancillas. First, combining Spohn's entropy production, ancilla-tracing monotonicity, and Knill–Laflamme decoupling, we prove an exact local-reset Quantum Jeffreys identity on the reduced data state and show that every weight-1-stabilizer-free [[N,K,d >= 2]] stabilizer code satisfies S(i | Q\i) = −ln 2 across all pure and mixed logical states, saturating the forward-divergence component of depolarizing noise dissipation at its universal maximum 2Nγ ln 2 — strictly twice the Nγ ln 2 ceiling of every separable or classical state (with an explicit Winter-continuity lower bound near the codespace). Second, for stabilizer codes of distance d >= 2 without weight-1 stabilizers, syndrome data processing yields an exact non-asymptotic syndrome-sector Pauli bound and a uniform-in-N binary-check bound; under Z-biased Pauli noise of bias η = γ_Z / γ_⊥ with adjacent-sector regularity, these codes incur an exact (1 + η/2)× steeper logarithmic noise-dissipation slope than computational-Z-diagonal classical memories, while under non-unital generalized amplitude damping (βω > 0) they incur extensive Θ(Nβω) entropy flux versus Θ(βω) for unbiased constant-weight classical codes of bounded weight w = O(1) in the joint regime βω ≫ ln N. Third, for stabilizer codes under finite-temperature Davies baths we prove an exact hardware-plus-information-loss trade-off (conditional on uniform complete MLSI) alongside active-patch bounds in terms of the ordinary MLSI constant, derive conditional quadratic [ln(γτ_L)]² scaling for local depolarizing noise in 2D under local per-check cooling, and show that the MLSI lower-bound obstruction collapses if a Peierls bottleneck makes the spectral gap decay exponentially, as assumed here for 4D toric and 3D macroscopic-barrier codes. Double-precision simulations across five-qubit, Steane, rotated surface, and 2D/4D toric Glauber sweeps (up to N = 3,750 qubits) together with independent CPU cross-checks confirm every exact identity and corroborate the finite-size 2D-versus-4D thermal transition.
 
-## Files
+## Lean 4 Verification
 
-- `entanglement_doubles_qec_dissipation_floor_v2.pdf` — Compiled preprint (22 pages, 4 vector figures, 38 references)
-- `entanglement_doubles_qec_dissipation_floor.tex`, `refs.bib`, `entanglement_doubles_qec_dissipation_floor.bbl`, `figures/` — LaTeX source, bibliography, and vector PDF figures
+Lean 4 source: https://github.com/david44hello/paper_entanglement_doubles_qec_dissipation_floor/tree/v3/lean (the numbered parts of Theorems 3.1, 3.2, 3.4, 3.5, and 3.6, stated as 49 theorems and checked with lake comparator using nanoda 0.4.32; Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000131&version=1). They are proved under their stated hypotheses using only Lean's three standard axioms. As in the text, the constants of the two Sobolev inequalities, the lower bound for the logical failure rate in Theorem 3.5(2), and the decay of the spectral gap in Theorem 3.6(2) are hypotheses. Statements about the entropy production itself are for states of full rank, and of a general recovery only Σ̇_EC ≥ 0 in the given state is used. That the two-dimensional codes named in Theorem 3.6(1) have a uniform constant is the cited theorem [11, 12] and is not formalized. Also not formalized are the results for the example codes (Lean only checks that [[4,2,2]] satisfies the hypotheses on codes in Theorem 3.2(1) and (2)), further remarks inside the theorems that no proof uses (for example, that syndrome-reset steady states satisfy the condition on the ratios in Theorem 3.2(2)), the numerical results, the link from a free-energy bottleneck to the gap, and the lifetimes of the 4D and 3D memories.
 
-## Rights
+## Contents
 
-All rights reserved.
+- `paper/entanglement_doubles_qec_dissipation_floor_v3.pdf`: the paper (v3, 22 pages).
+- `paper/entanglement_doubles_qec_dissipation_floor_v3.tex`: its LaTeX source.
+- `paper/figures/fig1_depol_biased.pdf, paper/figures/fig2_gad_cooling.pdf, paper/figures/fig3_davies_mlsi_clsi.pdf, paper/figures/fig4_dimensional_escape.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
