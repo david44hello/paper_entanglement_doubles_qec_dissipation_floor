@@ -1,10 +1,11 @@
 # Entanglement Doubles the Forward-Divergence Component of Depolarizing Dissipation in Quantum Error Correction
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-23)  
+**Version:** `v4` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/FCOLI.VYDJG  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25561010  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25472447
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25663440  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25472447  
+**Hexagon Math:** https://hexagonmath.org/2612.06701
 
 ## Abstract
 
@@ -22,10 +23,14 @@ The [earlier Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-1
 
 References [11, 12] give a uniform constant for the two-dimensional codes named in Theorem 3.6(1) under their size-independent coupling and mixing hypotheses. This result remains outside Lean. Also not formalized are the results for the example codes (Lean only checks that [[4,2,2]] satisfies the hypotheses on codes in Theorem 3.2(1) and (2)), further remarks inside the theorems that no proof uses (for example, that syndrome-reset steady states satisfy the condition on the ratios in Theorem 3.2(2)), the numerical results, the link from a free-energy bottleneck to the gap, and the lifetimes of the 4D and 3D memories.
 
+Theorem numbers as in version 4 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_entanglement_doubles_qec_dissipation_floor/
+
 ## Contents
 
-- `paper/entanglement_doubles_qec_dissipation_floor_v3.pdf`: the paper (v3, 22 pages).
-- `paper/entanglement_doubles_qec_dissipation_floor_v3.tex`: its LaTeX source.
+- `paper/entanglement_doubles_qec_dissipation_floor_v4.pdf`: the paper (v4, 22 pages).
+- `paper/entanglement_doubles_qec_dissipation_floor_v4.tex`: its LaTeX source.
 - `paper/figures/fig1_depol_biased.pdf, paper/figures/fig2_gad_cooling.pdf, paper/figures/fig3_davies_mlsi_clsi.pdf, paper/figures/fig4_dimensional_escape.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
@@ -35,7 +40,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
