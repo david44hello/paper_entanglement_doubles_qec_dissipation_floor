@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-26 18:55:53 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 4ea3d20acb7f95cfb33c0e11aec79fbc8f0b6f8198e1ff898623dc3332627dff
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-26 18:55:47 UTC (signed by DigiCert, serial 0xB3F3B87B4C24E07EC07B286CE5891F7A; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-26 18:55 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981721 at 2026-12-26 19:09:45 UTC (block hash 00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 4ea3d20acb7f95cfb33c0e11aec79fbc8f0b6f8198e1ff898623dc3332627dff) at 2026-12-26 18:55:47 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): entanglement_doubles_qec_dissipation_floor_v4.pdf.tsr certifies entanglement_doubles_qec_dissipation_floor_v4.pdf (SHA-256 49f0d352d15c4c8372eed51160b2ca7545c7342eff376559fa544e0f0c4140fd) at 2026-12-26 18:55:47 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 4ea3d20acb7f95cfb33c0e11aec79fbc8f0b6f8198e1ff898623dc3332627dff) — Pending Bitcoin confirmation — submitted 2026-12-26 18:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): entanglement_doubles_qec_dissipation_floor_v4.pdf.ots certifies entanglement_doubles_qec_dissipation_floor_v4.pdf (SHA-256 49f0d352d15c4c8372eed51160b2ca7545c7342eff376559fa544e0f0c4140fd) — Pending Bitcoin confirmation — submitted 2026-12-26 18:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 4ea3d20acb7f95cfb33c0e11aec79fbc8f0b6f8198e1ff898623dc3332627dff) — Confirmed in Bitcoin block #981721 at 2026-12-26 19:09:45 UTC (block 00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf).
+- OpenTimestamps (.ots): entanglement_doubles_qec_dissipation_floor_v4.pdf.ots certifies entanglement_doubles_qec_dissipation_floor_v4.pdf (SHA-256 49f0d352d15c4c8372eed51160b2ca7545c7342eff376559fa544e0f0c4140fd) — Confirmed in Bitcoin block #981721 at 2026-12-26 19:09:45 UTC (block 00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
