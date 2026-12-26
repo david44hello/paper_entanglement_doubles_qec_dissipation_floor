@@ -106,31 +106,27 @@ theorem spectator_invariance (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) 
       trace_kronecker, Matrix.mul_one, hτ.trace_one, mul_one]
   · rw [relEnt, relEnt, h1, ← mul_kronecker_mul, trace_kronecker, Matrix.mul_one, hτ.trace_one, mul_one]
 
-/-- **Theorem 3.4 (3), passive decay.** Without recovery, with a Hamiltonian that commutes with the invariant state and an initial state of full
-rank: if `𝓛` satisfies the ordinary inequality with the constant `α`, the relative entropy is at most its initial value times `e^{-2αt}`. This is
-a decay if `α > 0`. If the invariant state is a Gibbs state of `H₀` with `β ≥ 0`, the initial value is at most `ln dim + 2 β h` for every bound
-`h` of `‖H₀‖`. -/
+/-- **Theorem 3.4 (3), passive decay.** Without recovery, with a Hamiltonian that commutes with the invariant state and any initial state (pure,
+rank-deficient, or full rank): if `𝓛` satisfies the ordinary inequality with the constant `α`, the evolved state remains a state and its relative
+entropy to `σ` is at most its initial value times `e^{-2αt}` (full rank is also preserved when the initial state has full rank). This is a decay if
+`α > 0`. If the invariant state is a Gibbs state of `H₀` with `β ≥ 0`, the initial value is at most `ln dim + 2 β h` for every bound `h` of `‖H₀‖`. -/
 theorem passive_decay (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) (h𝓛 : IsGKLS 𝓛) (σ : Matrix n n ℂ) (hσ : IsFullState σ) (hinv : 𝓛 σ = 0)
     (H : Matrix n n ℂ) (hH : H.IsHermitian) (hHσ : H * σ = σ * H) (α : ℝ) (hM : IsMLSI 𝓛 σ α) (ρ : ℝ → Matrix n n ℂ)
-    (hev : IsEvolution (commutator H + 𝓛) ρ) (h0 : IsFullState (ρ 0)) :
-    (∀ t, 0 ≤ t → IsFullState (ρ t) ∧ relEnt (ρ t) σ ≤ relEnt (ρ 0) σ * Real.exp (-(2 * α * t))) ∧
+    (hev : IsEvolution (commutator H + 𝓛) ρ) (h0 : IsState (ρ 0)) :
+    (∀ t, 0 ≤ t → IsState (ρ t) ∧ relEnt (ρ t) σ ≤ relEnt (ρ 0) σ * Real.exp (-(2 * α * t))) ∧
+    (IsFullState (ρ 0) → ∀ t, 0 ≤ t → IsFullState (ρ t)) ∧
     ∀ (β h : ℝ) (H₀ : Matrix n n ℂ), 0 ≤ β → H₀.IsHermitian → ((h : ℂ) • 1 - H₀).PosSemidef → ((h : ℂ) • 1 + H₀).PosSemidef → σ = gibbs β H₀ →
       relEnt (ρ 0) σ ≤ Real.log (Fintype.card n) + 2 * β * h := by
-  refine ⟨dv_decay h𝓛 hσ hinv hH hHσ α hev h0 fun t _ h => hM _ h, ?_⟩
+  refine ⟨dv_decay_state h𝓛 hσ hinv hH hHσ α hM hev h0, fun hf => dv_evolution_full (dv_isGKLS_add h𝓛 hH) hev hf, ?_⟩
   rintro β h H₀ hβ hH₀ h1 h2 rfl
-  exact dv_relEnt_gibbs_le β h H₀ hβ hH₀ h1 h2 _ ⟨h0.pos.posSemidef, h0.trace_one⟩
+  exact dv_relEnt_gibbs_le β h H₀ hβ hH₀ h1 h2 _ h0
 
-/-- **Theorem 3.4 (3), decay of the coherent information** `I_c = S(ρ_Q) - S(ρ_{RQ})` under the complete inequality with the constant `α > 0`
-and a Hamiltonian that commutes with the invariant state. With `D₀ = D(ρ_{RQ}(0) ‖ σ ⊗ ρ_R(0))`:
-for an initial state of full rank it is at most `D₀ / 2 · e^{-2αt}`, and it can stay above a threshold `I₀ > 0` only until
-`ln (D₀ / (2 I₀)) / (2 α)`. -/
-theorem passive_decay_coherent {k : ℕ} (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) (h𝓛 : IsGKLS 𝓛) (σ : Matrix n n ℂ) (hσ : IsFullState σ)
-    (hinv : 𝓛 σ = 0) (H : Matrix n n ℂ) (hH : H.IsHermitian) (hHσ : H * σ = σ * H) (α : ℝ) (hα : 0 < α) (hC : IsCLSI 𝓛 σ α)
-    (ρ : ℝ → Matrix (n × Fin k) (n × Fin k) ℂ) (hev : IsEvolution (ampl (commutator H + 𝓛)) ρ) (h0 : IsFullState (ρ 0)) (D₀ : ℝ)
-    (hD : D₀ = relEnt (ρ 0) (σ ⊗ₖ traceFst (ρ 0))) :
-    ∀ t, 0 ≤ t → entropy (traceSnd (ρ t)) - entropy (ρ t) ≤ D₀ / 2 * Real.exp (-(2 * α * t)) ∧
-      ∀ I₀ : ℝ, 0 < I₀ → I₀ ≤ entropy (traceSnd (ρ t)) - entropy (ρ t) → t ≤ Real.log (D₀ / (2 * I₀)) / (2 * α) := by
-  intro t ht
+/-- coherent-information decay for an initial state of full rank -/
+lemma passive_decay_coherent_full {k : ℕ} (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) (h𝓛 : IsGKLS 𝓛) (σ : Matrix n n ℂ) (hσ : IsFullState σ)
+    (hinv : 𝓛 σ = 0) (H : Matrix n n ℂ) (hH : H.IsHermitian) (hHσ : H * σ = σ * H) (α : ℝ) (hC : IsCLSI 𝓛 σ α)
+    (ρ : ℝ → Matrix (n × Fin k) (n × Fin k) ℂ) (hev : IsEvolution (ampl (commutator H + 𝓛)) ρ) (h0 : IsFullState (ρ 0))
+    (t : ℝ) (ht : 0 ≤ t) :
+    entropy (traceSnd (ρ t)) - entropy (ρ t) ≤ relEnt (ρ 0) (σ ⊗ₖ traceFst (ρ 0)) / 2 * Real.exp (-(2 * α * t)) := by
   have hR := dv_full_traceFst h0
   have hσR := dv_full_kronecker hσ hR
   have hG := dv_isGKLS_add h𝓛 hH
@@ -141,11 +137,91 @@ theorem passive_decay_coherent {k : ℕ} (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matr
   have hfst := dv_evolution_traceFst hG hev
   obtain ⟨h1, h2⟩ := dv_decay h𝓛.ampl hσR hinv' hH' hHσ' α (by rwa [← dv_ampl_commutator]) h0
     (fun s _ hs => by rw [← hfst s]; exact hC k (ρ s) hs) t ht
-  rw [← hD, ← hfst t, dv_relEnt_prod σ hσ.pos (ρ t) (dv_full_traceFst h1).pos] at h2
+  have h2' : relEnt (ρ t) (σ ⊗ₖ traceFst (ρ t)) ≤ relEnt (ρ 0) (σ ⊗ₖ traceFst (ρ 0)) * Real.exp (-(2 * α * t)) := by
+    rwa [hfst t]
+  rw [dv_relEnt_prod σ hσ.pos (ρ t) (dv_full_traceFst h1).pos] at h2'
   have h3 := dv_coherent_le (ρ t) h1
   have hQ := dv_full_traceSnd h1
   have h4 := relEnt_nonneg (traceSnd (ρ t)) σ hQ.pos.posSemidef hσ.pos (by rw [hQ.trace_one, hσ.trace_one])
-  have h5 : entropy (traceSnd (ρ t)) - entropy (ρ t) ≤ D₀ / 2 * Real.exp (-(2 * α * t)) := by linarith
+  linarith
+
+/-- **Theorem 3.4 (3), decay of the coherent information** `I_c = S(ρ_Q) - S(ρ_{RQ})` under the complete inequality with the constant `α > 0`
+and a Hamiltonian that commutes with the invariant state. With `D₀ = D(ρ_{RQ}(0) ‖ σ ⊗ ρ_R(0))`:
+for any initial joint state (pure, rank-deficient, or full rank) it is at most `D₀ / 2 · e^{-2αt}`, and it can stay above a threshold `I₀ > 0`
+only until `ln (D₀ / (2 I₀)) / (2 α)`. -/
+theorem passive_decay_coherent {k : ℕ} (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) (h𝓛 : IsGKLS 𝓛) (σ : Matrix n n ℂ) (hσ : IsFullState σ)
+    (hinv : 𝓛 σ = 0) (H : Matrix n n ℂ) (hH : H.IsHermitian) (hHσ : H * σ = σ * H) (α : ℝ) (hα : 0 < α) (hC : IsCLSI 𝓛 σ α)
+    (ρ : ℝ → Matrix (n × Fin k) (n × Fin k) ℂ) (hev : IsEvolution (ampl (commutator H + 𝓛)) ρ) (h0 : IsState (ρ 0)) (D₀ : ℝ)
+    (hD : D₀ = relEnt (ρ 0) (σ ⊗ₖ traceFst (ρ 0))) :
+    ∀ t, 0 ≤ t → entropy (traceSnd (ρ t)) - entropy (ρ t) ≤ D₀ / 2 * Real.exp (-(2 * α * t)) ∧
+      ∀ I₀ : ℝ, 0 < I₀ → I₀ ≤ entropy (traceSnd (ρ t)) - entropy (ρ t) → t ≤ Real.log (D₀ / (2 * I₀)) / (2 * α) := by
+  intro t ht
+  have hne : Nonempty (Fin k) := (dv_nonempty (ρ 0) h0.trace_one).map Prod.snd
+  have hkpos : (0 : ℝ) < k := by
+    have hcard : 0 < Fintype.card (Fin k) := Fintype.card_pos
+    rw [Fintype.card_fin] at hcard
+    exact_mod_cast hcard
+  let τ : Matrix (Fin k) (Fin k) ℂ := (((k : ℝ)⁻¹ : ℝ) : ℂ) • (1 : Matrix (Fin k) (Fin k) ℂ)
+  have hτ : IsFullState τ := by
+    refine ⟨(PosDef.one (R := ℂ) (n := Fin k)).smul (by exact_mod_cast inv_pos.2 hkpos), ?_⟩
+    rw [Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul]
+    exact_mod_cast inv_mul_cancel₀ hkpos.ne'
+  let ω₀ : Matrix (n × Fin k) (n × Fin k) ℂ := σ ⊗ₖ τ
+  have hω₀ : IsFullState ω₀ := dv_full_kronecker hσ hτ
+  have hG := dv_isGKLS_add h𝓛 hH
+  have hinv_G : (commutator H + 𝓛) σ = 0 := by
+    rw [LinearMap.add_apply, hinv, dv_commutator_apply, hHσ, sub_self, smul_zero, add_zero]
+  have hinv_ω : ampl (commutator H + 𝓛) ω₀ = 0 := by rw [dv_ampl_kronecker, hinv_G, zero_kronecker]
+  have hHρ : ∀ s, (ρ s).IsHermitian := dv_evolution_hermitian hG.ampl hev h0.pos.isHermitian
+  let ρe : ℝ → ℝ → Matrix (n × Fin k) (n × Fin k) ℂ := fun ε s => ((1 - ε : ℝ) : ℂ) • ρ s + (ε : ℂ) • ω₀
+  have hHρe : ∀ s ε, (ρe ε s).IsHermitian := fun s ε =>
+    ((hHρ s).smul (by simp [IsSelfAdjoint])).add (hω₀.pos.isHermitian.smul (by simp [IsSelfAdjoint]))
+  have htraceSnd_H : ∀ A : Matrix (n × Fin k) (n × Fin k) ℂ, A.IsHermitian → (traceSnd A).IsHermitian := fun A hA => by
+    ext i j
+    simp only [conjTranspose_apply, traceSnd, of_apply, star_sum]
+    exact Finset.sum_congr rfl fun x _ => hA.apply (i, x) (j, x)
+  have htraceFst_H : ∀ A : Matrix (n × Fin k) (n × Fin k) ℂ, A.IsHermitian → (traceFst A).IsHermitian := fun A hA => by
+    ext x y
+    simp only [conjTranspose_apply, traceFst, of_apply, star_sum]
+    exact Finset.sum_congr rfl fun i _ => hA.apply (i, x) (i, y)
+  have hlim : ∀ s x y, Tendsto (fun ε : ℝ => ρe ε s x y) (𝓝[>] 0) (𝓝 (ρ s x y)) := fun s x y => by
+    have hc : Continuous fun ε : ℝ => ρe ε s x y := by
+      simp only [ρe, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      fun_prop
+    have h1 := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    simpa [ρe] using h1
+  have hlim_snd : ∀ s i j, Tendsto (fun ε : ℝ => traceSnd (ρe ε s) i j) (𝓝[>] 0) (𝓝 (traceSnd (ρ s) i j)) := fun s i j => by
+    simp only [traceSnd, of_apply]
+    exact tendsto_finsetSum _ fun x _ => hlim s (i, x) (j, x)
+  have hlim_fst : ∀ s x y, Tendsto (fun ε : ℝ => traceFst (ρe ε s) x y) (𝓝[>] 0) (𝓝 (traceFst (ρ s) x y)) := fun s x y => by
+    simp only [traceFst, of_apply]
+    exact tendsto_finsetSum _ fun i _ => hlim s (i, x) (i, y)
+  have hLHS : Tendsto (fun ε : ℝ => entropy (traceSnd (ρe ε t)) - entropy (ρe ε t)) (𝓝[>] 0)
+      (𝓝 (entropy (traceSnd (ρ t)) - entropy (ρ t))) :=
+    (entropy_tendsto (𝓝[>] 0) (fun ε => traceSnd (ρe ε t)) (traceSnd (ρ t))
+        (fun ε => htraceSnd_H _ (hHρe t ε)) (hlim_snd t)).sub
+      (entropy_tendsto (𝓝[>] 0) (fun ε => ρe ε t) (ρ t) (hHρe t) (hlim t))
+  have hD0_eq : ∀ (A : Matrix (n × Fin k) (n × Fin k) ℂ), A.PosSemidef →
+      relEnt A (σ ⊗ₖ traceFst A) = entropy (traceFst A) - entropy A - (traceSnd A * matLog σ).trace.re := fun A hA => by
+    rw [dv_relEnt_prod_semidef σ hσ.pos A hA, mutualInfo, relEnt_eq]
+    ring
+  have hRHS_lim : Tendsto (fun ε : ℝ => (entropy (traceFst (ρe ε 0)) - entropy (ρe ε 0) - (traceSnd (ρe ε 0) * matLog σ).trace.re) / 2 *
+      Real.exp (-(2 * α * t))) (𝓝[>] 0) (𝓝 (D₀ / 2 * Real.exp (-(2 * α * t)))) := by
+    rw [hD, hD0_eq (ρ 0) h0.pos]
+    have h1 := entropy_tendsto (𝓝[>] 0) (fun ε => traceFst (ρe ε 0)) (traceFst (ρ 0))
+      (fun ε => htraceFst_H _ (hHρe 0 ε)) (hlim_fst 0)
+    have h2 := entropy_tendsto (𝓝[>] 0) (fun ε => ρe ε 0) (ρ 0) (hHρe 0) (hlim 0)
+    have h3 : Tendsto (fun ε : ℝ => (traceSnd (ρe ε 0) * matLog σ).trace.re) (𝓝[>] 0) (𝓝 ((traceSnd (ρ 0) * matLog σ).trace.re)) := by
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Complex.re_sum]
+      exact tendsto_finsetSum _ fun x _ => tendsto_finsetSum _ fun y _ =>
+        Complex.continuous_re.continuousAt.tendsto.comp ((hlim_snd 0 x y).mul_const _)
+    exact (((h1.sub h2).sub h3).div_const 2).mul_const _
+  have hmem : Set.Ioc (0 : ℝ) 1 ∈ 𝓝[>] (0 : ℝ) := Ioc_mem_nhdsGT zero_lt_one
+  have h5 : entropy (traceSnd (ρ t)) - entropy (ρ t) ≤ D₀ / 2 * Real.exp (-(2 * α * t)) := by
+    refine le_of_tendsto_of_tendsto hLHS hRHS_lim (Filter.eventually_of_mem hmem fun ε hε => ?_)
+    have hf := dv_full_mix h0 hω₀ hε.1 hε.2
+    have hdec := passive_decay_coherent_full 𝓛 h𝓛 σ hσ hinv H hH hHσ α hC (ρe ε) (dv_evolution_mix hev hinv_ω ε) hf t ht
+    rwa [hD0_eq (ρe ε 0) hf.pos.posSemidef] at hdec
   refine ⟨h5, fun I₀ hI h6 => ?_⟩
   have h7 := h6.trans h5
   rw [le_div_iff₀ (by positivity : (0 : ℝ) < 2 * α)]

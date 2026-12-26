@@ -93,6 +93,97 @@ lemma dv_relEnt_prod (σ : Matrix n n ℂ) (hσ : σ.PosDef) (ρ : Matrix (n × 
     Complex.add_re, entropy.eq_def (traceFst ρ)]
   ring
 
+/-- the same decomposition holds for every positive semidefinite `ρ`, even when `traceFst ρ` is singular -/
+lemma dv_relEnt_prod_semidef (σ : Matrix n n ℂ) (hσ : σ.PosDef) (ρ : Matrix (n × a) (n × a) ℂ) (hρ : ρ.PosSemidef) :
+    relEnt ρ (σ ⊗ₖ traceFst ρ) = mutualInfo ρ + relEnt (traceSnd ρ) σ := by
+  have hB : (traceFst ρ).PosSemidef := by
+    rw [ec_traceFst_eq]
+    exact posSemidef_sum _ fun i _ => hρ.submatrix _
+  obtain ⟨U, hU, eσ⟩ := eb_exists_diag σ hσ.isHermitian
+  obtain ⟨V, hV, eB⟩ := eb_exists_diag (traceFst ρ) hB.isHermitian
+  have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+  have hV' : V * Vᴴ = 1 := mul_eq_one_comm.mp hV
+  set s := hσ.isHermitian.eigenvalues
+  set q := hB.isHermitian.eigenvalues
+  have hs : ∀ i, 0 < s i := hσ.eigenvalues_pos
+  have hq : ∀ j, 0 ≤ q j := hB.eigenvalues_nonneg
+  have hUV : (U ⊗ₖ V)ᴴ * (U ⊗ₖ V) = 1 := eb_kronecker_unitary U V hU hV
+  have hprod : σ ⊗ₖ traceFst ρ =
+      (U ⊗ₖ V) * diagonal (fun z : n × a => ((s z.1 * q z.2 : ℝ) : ℂ)) * (U ⊗ₖ V)ᴴ := by
+    conv_lhs => rw [eσ, eB, eb_kronecker_diag]
+    simp only [Complex.ofReal_mul]
+  have hlog : matLog (σ ⊗ₖ traceFst ρ) =
+      (U ⊗ₖ V) * diagonal (fun z : n × a => ((Real.log (s z.1 * q z.2) : ℝ) : ℂ)) * (U ⊗ₖ V)ᴴ := by
+    rw [hprod, eb_matLog_diag _ hUV]
+  let W : Matrix (n × a) (n × a) ℂ := (U ⊗ₖ V)ᴴ * ρ * (U ⊗ₖ V)
+  have hWpos : W.PosSemidef := hρ.conjTranspose_mul_mul_same (U ⊗ₖ V)
+  have hW_tr : ∀ X : Matrix (n × a) (n × a) ℂ, (W * X).trace = (ρ * ((U ⊗ₖ V) * X * (U ⊗ₖ V)ᴴ)).trace := fun X => by
+    calc (W * X).trace = ((U ⊗ₖ V)ᴴ * (ρ * (U ⊗ₖ V) * X)).trace := by simp only [W, Matrix.mul_assoc]
+      _ = (ρ * (U ⊗ₖ V) * X * (U ⊗ₖ V)ᴴ).trace := by rw [Matrix.trace_mul_comm]
+      _ = _ := by simp only [Matrix.mul_assoc]
+  have hW_diag : ∀ d : n × a → ℂ, (W * diagonal d).trace = ∑ z, W z z * d z := fun d => by
+    simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal_apply]
+  have hW_left : ∀ x : n → ℂ, ∑ z : n × a, W z z * x z.1 = (traceSnd ρ * (U * diagonal x * Uᴴ)).trace := fun x => by
+    have hd : diagonal (fun z : n × a => x z.1) = diagonal x ⊗ₖ (1 : Matrix a a ℂ) := by
+      ext z w
+      by_cases h : z = w
+      · subst h; simp
+      · simp only [diagonal_apply_ne _ h, kroneckerMap_apply, diagonal_apply, one_apply]
+        by_cases h1 : z.1 = w.1
+        · have h2 : z.2 ≠ w.2 := fun h2 => h (Prod.ext h1 h2)
+          simp [h1, h2]
+        · simp [h1]
+    rw [← hW_diag, hd, hW_tr, conjTranspose_kronecker, ← mul_kronecker_mul, ← mul_kronecker_mul, Matrix.mul_one, hV', dv_trace_mul_left]
+  have hW_right : ∀ y : a → ℂ, ∑ z : n × a, W z z * y z.2 = (traceFst ρ * (V * diagonal y * Vᴴ)).trace := fun y => by
+    have hd : diagonal (fun z : n × a => y z.2) = (1 : Matrix n n ℂ) ⊗ₖ diagonal y := by
+      ext z w
+      by_cases h : z = w
+      · subst h; simp
+      · simp only [diagonal_apply_ne _ h, kroneckerMap_apply, diagonal_apply, one_apply]
+        by_cases h1 : z.1 = w.1
+        · have h2 : z.2 ≠ w.2 := fun h2 => h (Prod.ext h1 h2)
+          simp [h1, h2]
+        · simp [h1]
+    rw [← hW_diag, hd, hW_tr, conjTranspose_kronecker, ← mul_kronecker_mul, ← mul_kronecker_mul, Matrix.mul_one, hU', dv_trace_mul_right]
+  have hW_col : ∀ j : a, ∑ i : n, W (i, j) (i, j) = (q j : ℂ) := fun j => by
+    have h1 := hW_right (fun k => if k = j then 1 else 0)
+    rw [Fintype.sum_prod_type] at h1
+    have hL : (∑ i : n, ∑ k : a, W (i, k) (i, k) * (if k = j then (1 : ℂ) else 0)) = ∑ i : n, W (i, j) (i, j) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      simp
+    have hR : (traceFst ρ * (V * diagonal (fun k => if k = j then (1 : ℂ) else 0) * Vᴴ)).trace = (q j : ℂ) := by
+      conv_lhs => rw [eB]
+      rw [eb_mul_diag V hV, eb_trace_diag V hV]
+      simp
+    rw [hL, hR] at h1
+    exact h1
+  have hterm : ∀ z : n × a,
+      W z z * ((Real.log (s z.1 * q z.2) : ℝ) : ℂ) =
+        W z z * ((Real.log (s z.1) : ℝ) : ℂ) + W z z * ((Real.log (q z.2) : ℝ) : ℂ) := fun ⟨i, j⟩ => by
+    rcases (hq j).eq_or_lt with hj0 | hjpos
+    · have hsum_re : ∑ i' : n, (W (i', j) (i', j)).re = 0 := by
+        have h1 := congrArg Complex.re (hW_col j)
+        rw [Complex.re_sum, Complex.ofReal_re, ← hj0] at h1
+        exact h1
+      have hnonneg : ∀ i' : n, 0 ≤ (W (i', j) (i', j)).re := fun i' =>
+        (Complex.nonneg_iff.1 (hWpos.diag_nonneg (i := (i', j)))).1
+      have hre0 : (W (i, j) (i, j)).re = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg fun i' _ => hnonneg i').1 hsum_re i (Finset.mem_univ i)
+      have him0 : (W (i, j) (i, j)).im = 0 :=
+        (Complex.nonneg_iff.1 (hWpos.diag_nonneg (i := (i, j)))).2.symm
+      have hW0 : W (i, j) (i, j) = 0 := Complex.ext hre0 him0
+      simp [hW0]
+    · rw [Real.log_mul (hs i).ne' hjpos.ne', Complex.ofReal_add, mul_add]
+  have htr : (ρ * matLog (σ ⊗ₖ traceFst ρ)).trace =
+      (traceSnd ρ * matLog σ).trace + (traceFst ρ * matLog (traceFst ρ)).trace := by
+    rw [hlog, ← hW_tr, hW_diag]
+    simp_rw [hterm]
+    rw [Finset.sum_add_distrib, hW_left (fun i => ((Real.log (s i) : ℝ) : ℂ)), hW_right (fun j => ((Real.log (q j) : ℝ) : ℂ))]
+    conv_rhs => rw [eσ, eb_matLog_diag U hU, eB, eb_matLog_diag V hV]
+    rw [← eB]
+  rw [relEnt_eq, relEnt_eq, htr, Complex.add_re, mutualInfo, entropy.eq_def (traceFst ρ)]
+  ring
+
 /-! ## Reduced states -/
 
 omit [DecidableEq n] [DecidableEq a] in

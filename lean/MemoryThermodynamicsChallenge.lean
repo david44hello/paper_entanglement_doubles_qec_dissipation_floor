@@ -663,24 +663,25 @@ theorem spectator_invariance (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) 
     (hρ : IsFullState ρ) :
     entProd (ampl 𝓛 + amplSnd 𝓚) (σ ⊗ₖ τ) (ρ ⊗ₖ τ) = entProd 𝓛 σ ρ ∧ relEnt (ρ ⊗ₖ τ) (σ ⊗ₖ τ) = relEnt ρ σ := by sorry
 
-/-- **Theorem 3.4 (3), passive decay.** Without recovery, with a Hamiltonian that commutes with the invariant state and an initial state of full
-rank: if `𝓛` satisfies the ordinary inequality with the constant `α`, the relative entropy is at most its initial value times `e^{-2αt}`. This is
-a decay if `α > 0`. If the invariant state is a Gibbs state of `H₀` with `β ≥ 0`, the initial value is at most `ln dim + 2 β h` for every bound
-`h` of `‖H₀‖`. -/
+/-- **Theorem 3.4 (3), passive decay.** Without recovery, with a Hamiltonian that commutes with the invariant state and any initial state (pure,
+rank-deficient, or full rank): if `𝓛` satisfies the ordinary inequality with the constant `α`, the evolved state remains a state and its relative
+entropy to `σ` is at most its initial value times `e^{-2αt}` (full rank is also preserved when the initial state has full rank). This is a decay if
+`α > 0`. If the invariant state is a Gibbs state of `H₀` with `β ≥ 0`, the initial value is at most `ln dim + 2 β h` for every bound `h` of `‖H₀‖`. -/
 theorem passive_decay (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) (h𝓛 : IsGKLS 𝓛) (σ : Matrix n n ℂ) (hσ : IsFullState σ) (hinv : 𝓛 σ = 0)
     (H : Matrix n n ℂ) (hH : H.IsHermitian) (hHσ : H * σ = σ * H) (α : ℝ) (hM : IsMLSI 𝓛 σ α) (ρ : ℝ → Matrix n n ℂ)
-    (hev : IsEvolution (commutator H + 𝓛) ρ) (h0 : IsFullState (ρ 0)) :
-    (∀ t, 0 ≤ t → IsFullState (ρ t) ∧ relEnt (ρ t) σ ≤ relEnt (ρ 0) σ * Real.exp (-(2 * α * t))) ∧
+    (hev : IsEvolution (commutator H + 𝓛) ρ) (h0 : IsState (ρ 0)) :
+    (∀ t, 0 ≤ t → IsState (ρ t) ∧ relEnt (ρ t) σ ≤ relEnt (ρ 0) σ * Real.exp (-(2 * α * t))) ∧
+    (IsFullState (ρ 0) → ∀ t, 0 ≤ t → IsFullState (ρ t)) ∧
     ∀ (β h : ℝ) (H₀ : Matrix n n ℂ), 0 ≤ β → H₀.IsHermitian → ((h : ℂ) • 1 - H₀).PosSemidef → ((h : ℂ) • 1 + H₀).PosSemidef → σ = gibbs β H₀ →
       relEnt (ρ 0) σ ≤ Real.log (Fintype.card n) + 2 * β * h := by sorry
 
 /-- **Theorem 3.4 (3), decay of the coherent information** `I_c = S(ρ_Q) - S(ρ_{RQ})` under the complete inequality with the constant `α > 0`
 and a Hamiltonian that commutes with the invariant state. With `D₀ = D(ρ_{RQ}(0) ‖ σ ⊗ ρ_R(0))`:
-for an initial state of full rank it is at most `D₀ / 2 · e^{-2αt}`, and it can stay above a threshold `I₀ > 0` only until
-`ln (D₀ / (2 I₀)) / (2 α)`. -/
+for any initial joint state (pure, rank-deficient, or full rank) it is at most `D₀ / 2 · e^{-2αt}`, and it can stay above a threshold `I₀ > 0`
+only until `ln (D₀ / (2 I₀)) / (2 α)`. -/
 theorem passive_decay_coherent {k : ℕ} (𝓛 : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) (h𝓛 : IsGKLS 𝓛) (σ : Matrix n n ℂ) (hσ : IsFullState σ)
     (hinv : 𝓛 σ = 0) (H : Matrix n n ℂ) (hH : H.IsHermitian) (hHσ : H * σ = σ * H) (α : ℝ) (hα : 0 < α) (hC : IsCLSI 𝓛 σ α)
-    (ρ : ℝ → Matrix (n × Fin k) (n × Fin k) ℂ) (hev : IsEvolution (ampl (commutator H + 𝓛)) ρ) (h0 : IsFullState (ρ 0)) (D₀ : ℝ)
+    (ρ : ℝ → Matrix (n × Fin k) (n × Fin k) ℂ) (hev : IsEvolution (ampl (commutator H + 𝓛)) ρ) (h0 : IsState (ρ 0)) (D₀ : ℝ)
     (hD : D₀ = relEnt (ρ 0) (σ ⊗ₖ traceFst (ρ 0))) :
     ∀ t, 0 ≤ t → entropy (traceSnd (ρ t)) - entropy (ρ t) ≤ D₀ / 2 * Real.exp (-(2 * α * t)) ∧
       ∀ I₀ : ℝ, 0 < I₀ → I₀ ≤ entropy (traceSnd (ρ t)) - entropy (ρ t) → t ≤ Real.log (D₀ / (2 * I₀)) / (2 * α) := by sorry
@@ -791,18 +792,18 @@ section Families
 variable {a : Type*} [Fintype a] [DecidableEq a] {ι : Type*}
 /-- **Theorem 3.6 (1), families of codes with one constant.** The hypothesis `hM` says that `α₀ > 0` is a constant of the ordinary inequality for
 all members of the family. That two-dimensional toric and surface codes and Abelian quantum doubles have one under the mixing hypotheses of
-Stengele et al. is their theorem, it is not stated here. Then, for initial states of full rank, the relative entropy to the Gibbs state falls
-at least as fast as `e^{-2 α₀ t}` under the passive evolution of every member. With recovery and ancillas the entropy production of the noise,
-plus the sum of the trace expressions `entProd (𝓔 k) (σE k) ρ` of the recovery, is at least `2 α₀` times the divergence of the joint distribution
-of the checks in `A`. If the checks are independent, the couplings on `A` are equal and the binary divergence of the mean defect density is at
-least `c₀`, it is at least `2 α₀ |A| c₀`, which grows with the number of checks if `c₀ > 0`. In the Gibbs state the relative entropy and the
-entropy production of the noise are zero. The `𝓔 k` are any linear maps with reference states `σE k` of full rank, and the only
+Stengele et al. is their theorem, it is not stated here. Then, for every initial state (pure, rank-deficient, or full rank), the relative entropy
+to the Gibbs state falls at least as fast as `e^{-2 α₀ t}` under the passive evolution of every member. With recovery and ancillas the entropy
+production of the noise, plus the sum of the trace expressions `entProd (𝓔 k) (σE k) ρ` of the recovery, is at least `2 α₀` times the divergence
+of the joint distribution of the checks in `A`. If the checks are independent, the couplings on `A` are equal and the binary divergence of the mean
+defect density is at least `c₀`, it is at least `2 α₀ |A| c₀`, which grows with the number of checks if `c₀ > 0`. In the Gibbs state the relative
+entropy and the entropy production of the noise are zero. The `𝓔 k` are any linear maps with reference states `σE k` of full rank, and the only
 other assumption is that this sum is not negative in this state. For GKLS generators with the invariant states `σE k` it is the entropy
 production of the recovery, and `spohn` gives the assumption. -/
 theorem uniform_floor (N m : ι → ℕ) (S : ∀ L, Checks (N L) (m L)) (J : ∀ L, Fin (m L) → ℝ) (β : ℝ) (𝓛 : ∀ L, Op (N L) →ₗ[ℂ] Op (N L))
     (h𝓛 : ∀ L, IsGKLS (𝓛 L)) (hinv : ∀ L, 𝓛 L (gibbs β ((S L).hamiltonian (J L))) = 0) (α₀ : ℝ) (hα : 0 < α₀)
     (hM : ∀ L, IsMLSI (𝓛 L) (gibbs β ((S L).hamiltonian (J L))) α₀) (L : ι) :
-    (∀ ρ : ℝ → Op (N L), IsEvolution (commutator ((S L).hamiltonian (J L)) + 𝓛 L) ρ → IsFullState (ρ 0) → ∀ t, 0 ≤ t →
+    (∀ ρ : ℝ → Op (N L), IsEvolution (commutator ((S L).hamiltonian (J L)) + 𝓛 L) ρ → IsState (ρ 0) → ∀ t, 0 ≤ t →
       relEnt (ρ t) (gibbs β ((S L).hamiltonian (J L))) ≤ relEnt (ρ 0) (gibbs β ((S L).hamiltonian (J L))) * Real.exp (-(2 * α₀ * t))) ∧
     (∀ (τ : Matrix a a ℂ) (_ : IsFullState τ) {κ : Type*} [Fintype κ]
       (𝓔 : κ → Matrix ((Fin (N L) → Fin 2) × a) ((Fin (N L) → Fin 2) × a) ℂ →ₗ[ℂ] Matrix ((Fin (N L) → Fin 2) × a) ((Fin (N L) → Fin 2) × a) ℂ)
@@ -829,9 +830,9 @@ section Families
 variable {a : Type*} [Fintype a] [DecidableEq a] {ι : Type*}
 /-- **Theorem 3.6 (2), collapse of the bound.** `L ≥ 1` is the linear size. If a decay rate `gap L` is at most `C e^{-c β L^κ}` with
 `β, c, κ > 0` (the paper has this for a free-energy bottleneck, which is not formalized), then every constant `α L` of the ordinary inequality is
-at most that. If the number of qubits and the norm of the Hamiltonian are at most `C' L^D`, then for all states of full rank the lower bound
-`2 α_L D(ρ ‖ ρ_th)` of Theorem 3.4 (2) is at most an explicit number that tends to zero. `Examples.lean` has a simple growing family that fulfils
-all hypotheses: no checks, Hamiltonian zero, and a noise whose rate decays with `L`. -/
+at most that. If the number of qubits and the norm of the Hamiltonian are at most `C' L^D`, then for every family of states (pure, rank-deficient,
+or full rank) the lower bound `2 α_L D(ρ ‖ ρ_th)` of Theorem 3.4 (2) is at most an explicit number that tends to zero. `Examples.lean` has a simple
+growing family that fulfils all hypotheses: no checks, Hamiltonian zero, and a noise whose rate decays with `L`. -/
 theorem mlsi_collapse (N m : ℕ → ℕ) (S : ∀ L, Checks (N L) (m L)) (J : ∀ L, Fin (m L) → ℝ) (β : ℝ) (hβ : 0 < β) (𝓛 : ∀ L, Op (N L) →ₗ[ℂ] Op (N L))
     (h𝓛 : ∀ L, IsGKLS (𝓛 L)) (hinv : ∀ L, 𝓛 L (gibbs β ((S L).hamiltonian (J L))) = 0) (α : ℕ → ℝ)
     (hM : ∀ L, IsMLSI (𝓛 L) (gibbs β ((S L).hamiltonian (J L))) (α L)) (gap : ℕ → ℝ) (Y : ∀ L, Op (N L))
@@ -840,7 +841,7 @@ theorem mlsi_collapse (N m : ℕ → ℕ) (S : ∀ L, Checks (N L) (m L)) (J : �
     (hN : ∀ L : ℕ, 1 ≤ L → (N L : ℝ) ≤ C' * (L : ℝ) ^ D) (hh : ∀ L : ℕ, 1 ≤ L → h L ≤ C' * (L : ℝ) ^ D)
     (hH : ∀ L, ((h L : ℂ) • 1 - (S L).hamiltonian (J L)).PosSemidef ∧ ((h L : ℂ) • 1 + (S L).hamiltonian (J L)).PosSemidef) :
     (∀ L : ℕ, α L ≤ gap L) ∧ (∀ L : ℕ, 1 ≤ L → α L ≤ C * Real.exp (-(c * β * (L : ℝ) ^ κ))) ∧
-    ∀ ρ : ∀ L, Op (N L), (∀ L, IsFullState (ρ L)) →
+    ∀ ρ : ∀ L, Op (N L), (∀ L, IsState (ρ L)) →
       (∀ L : ℕ, 1 ≤ L → 2 * α L * relEnt (ρ L) (gibbs β ((S L).hamiltonian (J L))) ≤
         2 * |C| * Real.exp (-(c * β * (L : ℝ) ^ κ)) * ((Real.log 2 + 2 * β) * (C' * (L : ℝ) ^ D))) ∧
       Tendsto (fun L : ℕ => 2 * |C| * Real.exp (-(c * β * (L : ℝ) ^ κ)) * ((Real.log 2 + 2 * β) * (C' * (L : ℝ) ^ D))) atTop (𝓝 0) := by sorry
