@@ -24,17 +24,18 @@ project:
     inequality, which is a hypothesis, there is a lower bound for the entropy production plus the loss of
     correlation with a reference system in terms of the stored coherent information. Given a positive
     constant of the ordinary inequality, also a hypothesis, there is one for the entropy production in terms
-    of the measured checks. Without recovery the relative entropy to the invariant state (ordinary
-    inequality) and the coherent information (complete inequality) have upper bounds that decay
-    exponentially. (6) The cost of cooling a syndrome, and, for depolarizing noise on N = d^2 qubits, given
+    of the measured checks. Without recovery, passive relative-entropy decay (ordinary inequality)
+    and its uniform version require full-rank initial data, and coherent-information decay and the
+    retention bound (complete inequality) require a full-rank initial joint state; both have upper
+    bounds that decay exponentially. (6) The cost of cooling a syndrome, and, for depolarizing noise on N = d^2 qubits, given
     the lower bound of the paper for the logical failure rate at distance d, which is a hypothesis, and a
     mean defect density below a threshold p_c < 1/2, a lower bound that grows like the square of the
     logarithm of the lifetime at a fixed floor for the defect density. (7) The constant of the ordinary
     inequality is at most every rate with which a traceless Hermitian matrix that is not zero decays. For
     generators that are self-adjoint for a weighted inner product the spectral gap is such a rate. If the
-    rate falls exponentially in a power of the size, which is a hypothesis, the lower bound from the
-    inequality collapses, for families whose number of qubits and norm of the Hamiltonian grow at most like
-    a power of the size. In the theorems with ancillas (3.1 (1), 3.4 (1) and (2), 3.5 (2), 3.6 (1)) a
+    rate falls exponentially in a power of the size, which is a hypothesis, the collapse estimate for the
+    lower bound applies to full-rank state families whose number of qubits and norm of the Hamiltonian grow
+    at most like a power of the size. In the theorems with ancillas (3.1 (1), 3.4 (1) and (2), 3.5 (2), 3.6 (1)) a
     recovery enters only as a finite family of linear maps E_k with reference states s_k of full rank,
     through the sum of the trace expressions -Tr E_k(rho) (ln rho - ln s_k). That this sum is not negative
     in the given state is a hypothesis. It is an entropy production if the maps are GKLS generators with the
@@ -80,7 +81,7 @@ sources:
   id: "10.1007/s00220-016-2609-8"
   type: paper
   location: https://doi.org/10.1007/s00220-016-2609-8
-  relationship: background
+  relationship: independently-proves
   note: >-
     Commun. Math. Phys. 347 (2016), 291-313. The continuity bound for the conditional entropy. Proved in
     the library in the form that Theorem 3.2 (1) uses.
@@ -139,12 +140,21 @@ summary:
     Sobolev inequalities, the lower bound for the logical failure rate, the fall of that decay rate, that
     the noise does not lower the entropy of the state where the entropy flux becomes a floor, the form of
     the family of states in the limit of small error probability, and that the sum of the trace expressions
-    of the recovery maps in the given state is not negative.
+    of the recovery maps in the given state is not negative. Formal coverage is partial relative to the
+    paper's rank-deficient cases in Theorems 3.4(3), 3.6(1), and 3.6(2), where Lean requires full-rank
+    initial states or full-rank state families, while the forward-divergence doubling theorem covers pure
+    and mixed logical states.
 status:
-  completeness: complete
+  completeness: partial
   scope: >-
     The 49 compared theorems are Spohn's inequality and the numbered parts of Theorems 3.1, 3.2, 3.4,
-    3.5 and 3.6 of the paper. Theorem 3.6 (3) has no statement of its own, because the theorems it
+    3.5 and 3.6 of the paper under their stated Lean hypotheses, with no step of the paper assumed.
+    Formal coverage is partial relative to the paper's rank-deficient cases in Theorems 3.4(3), 3.6(1),
+    and 3.6(2): in Lean, passive relative-entropy decay and its uniform version require full-rank initial
+    data, coherent-information decay and the retention bound require a full-rank initial joint state, and
+    the collapse estimate for the lower bound applies to full-rank state families. The forward-divergence
+    doubling theorem covers pure and mixed logical states. Theorem 3.6 (3) has no statement of its own,
+    because the theorems it
     refers to have no hypothesis on geometry. In Theorem 3.6 (1) the uniform constant is a hypothesis.
     That two-dimensional toric and surface codes and Abelian quantum doubles have one is the cited
     theorem, and Lean does not state it. Not formalized are the examples of codes with their numbers of
